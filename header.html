@@ -1,0 +1,2884 @@
+<!DOCTYPE html>
+<html lang="en" class="relative iidaq" data-theme="theme-default" data-brand="blue" data-font="sans">
+<head>
+  <!-- Required Meta Tags Always Come First -->
+  <meta charset="utf-8">
+  <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://preline.co/pro/templates.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Powerful e-commerce admin pages with product &amp; order lists, referrals and more.">
+
+  <meta name="twitter:site" content="@preline">
+  <meta name="twitter:creator" content="@preline">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="E-commerce | Preline Pro">
+  <meta name="twitter:description" content="Powerful e-commerce admin pages with product &amp; order lists, referrals and more.">
+  <meta name="twitter:image" content="https://preline.co/assets/img/og-image.png">
+
+  <meta property="og:url" content="https://preline.co/pro/templates.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Preline">
+  <meta property="og:title" content="E-commerce | Preline Pro">
+  <meta property="og:description" content="Powerful e-commerce admin pages with product &amp; order lists, referrals and more.">
+  <meta property="og:image" content="https://preline.co/assets/img/og-image.png">
+
+  <!-- Title -->
+  <title>E-commerce | Preline Pro</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="public/favicon.ico">
+
+  <!-- Font -->
+  <link href="public/vendor/fonts/css2--q8ab003930d.css" rel="stylesheet">
+
+  <!-- CSS HS -->
+  <link rel="stylesheet" href="public/css/obfuscated.min--q94ba4b280b.css">
+
+  <!-- Theme Check and Update -->
+  <script src="public/js/hs-unavailable-color-themes.js"></script>
+  <script>
+    function generateVariables(theme = "dashboard", brand = "blue") {
+      const styleId = "#hs-brand-variables";
+      let style = null;
+
+      if (!document.querySelector(styleId)) {
+        const head = document.querySelector("head");
+        style = document.createElement("style");
+        style.id = "hs-brand-variables";
+
+        head.append(style);
+      } else {
+        style = document.querySelector(styleId);
+      }
+
+      style.textContent = `
+        :root[data-theme="theme-${theme}"],
+        [data-theme="theme-${theme}"] {
+          --primary-50:       var(--color-${brand}-50);
+          --primary-100:      var(--color-${brand}-100);
+          --primary-200:      var(--color-${brand}-200);
+          --primary-300:      var(--color-${brand}-300);
+          --primary-400:      var(--color-${brand}-400);
+          --primary-500:      var(--color-${brand}-500);
+          --primary-600:      var(--color-${brand}-600);
+          --primary-700:      var(--color-${brand}-700);
+          --primary-800:      var(--color-${brand}-800);
+          --primary-900:      var(--color-${brand}-900);
+          --primary-950:      var(--color-${brand}-950);
+        }
+      `;
+    }
+
+    (function () {
+      const unavailableColorThemes = window.HS_UNAVAILABLE_COLOR_THEMES;
+      const pathname = window.location.pathname;
+      let reducedThemes = [];
+      let defaultTheme = "default";
+      let defaultBrand = "blue";
+      let defaultFont = "sans";
+
+      const themesDefaults = {
+        "default": "blue",
+        "harvest": "amber",
+        "retro": "fuchsia",
+        "ocean": "cyan",
+        "autumn": "yellow",
+        "moon": "gray",
+        "bubblegum": "pink",
+        "cashmere": "mauve",
+        "olive": "avocado",
+      };
+
+      for (const [key_i, value_i] of Object.entries(unavailableColorThemes)) {
+        const { theme, excludes } = value_i;
+
+        if (pathname.includes(key_i)) {
+          defaultTheme = theme;
+
+          if (Array.isArray(excludes)) {
+            reducedThemes = excludes;
+            break;
+          } else {
+            const result = [];
+
+            if (excludes['*']) result.push(...excludes['*']);
+
+            for (const [key_j, value_j] of Object.entries(excludes)) {
+              if (key_j !== '*' && pathname.includes(key_j)) result.push(...value_j);
+            }
+
+            reducedThemes = result;
+            break;
+          }
+        }
+      }
+
+      const colorTheme = localStorage.getItem('hs-clipboard-theme');
+      const font = localStorage.getItem('hs-clipboard-font');
+      const brand = localStorage.getItem('hs-clipboard-brand');
+      const html = document.querySelector('html');
+      const accessibleFilePathPatterns = [
+        "/templates/",
+        "/pro/agency/",
+        "/pro/ai-chat/",
+        "/pro/analytics/",
+        "/pro/calendars/",
+        "/pro/chat/",
+        "/pro/cms/",
+        "/pro/coffee-shop/",
+        "/pro/crm/",
+        "/pro/dashboard/",
+        "/pro/ecommerce/",
+        "/pro/files/",
+        "/pro/inbox/",
+        "/pro/payment/",
+        "/pro/personal/",
+        "/pro/project/",
+        "/pro/shop/",
+        "/pro/shop-marketplace/",
+        "/pro/smart-home/",
+        "/pro/startup/",
+        "/pro/video-call/",
+        "/pro/workspace/",
+      ];
+      const currentUrl = window.location.href;
+      const isIncludedUrl = accessibleFilePathPatterns.some((pattern) => currentUrl.includes(pattern));
+
+      if (isIncludedUrl) {
+        (function () {
+          const currentTheme = colorTheme && !reducedThemes.includes(colorTheme) ? colorTheme : defaultTheme;
+          const currentBrand = brand || themesDefaults[currentTheme];
+
+          console.log("Current Theme:", currentTheme);
+          console.log("Current Brand:", brand, themesDefaults[currentTheme]);
+
+          html.setAttribute('data-theme', `theme-${currentTheme}`);
+          html.setAttribute('data-brand', currentBrand);
+
+          generateVariables(currentTheme, currentBrand)
+        })();
+
+        (function () {
+          const currentFont = font ?? defaultFont;
+
+          html.setAttribute('data-font', currentFont);
+        })();
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      const html = document.querySelector('html');
+      const isLightOrAuto = localStorage.getItem('hs_theme') === 'light' || (localStorage.getItem('hs_theme') === 'auto' && !window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const isDarkOrAuto = localStorage.getItem('hs_theme') === 'dark' || (localStorage.getItem('hs_theme') === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+      if (isLightOrAuto && html.classList.contains('dark')) html.classList.remove('dark');
+      else if (isDarkOrAuto && html.classList.contains('light')) html.classList.remove('light');
+      else if (isDarkOrAuto && !html.classList.contains('dark')) html.classList.add('dark');
+      else if (isLightOrAuto && !html.classList.contains('light')) html.classList.add('light');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="public/vendor/apexcharts/dist/apexcharts.css">
+  <style type="text/css">
+    .apexcharts-tooltip.apexcharts-theme-light
+    {
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .apexcharts-xaxistooltip
+    {
+      background: var(--color-primary-600) !important;
+      border-color: var(--color-primary-600) !important;
+    }
+
+    .apexcharts-xaxistooltip:after,
+    .apexcharts-xaxistooltip:before
+    {
+      border-bottom-color: var(--color-primary-600) !important;
+    }
+  </style>
+</head>
+
+<body class="m9p3s">
+  <!-- ========== HEADER ========== -->
+  <header class="flex flex-col hh3zb">
+    <nav class="xbrjb e1azp ow82r">
+      <div class="max-w-[85rem] flex g86xu jmfmy tyrtw d8ttz items-center w-full mx-auto rjeqd cti9j gwqpr c4mnv">
+        <div class="flex items-center">
+          <div class="hidden sm:block">
+            <!-- Logo -->
+            <a class="flex-none y9dku taweu inline-block ctc9x focus:outline-hidden d8pr2" href="index.html" aria-label="Preline">
+              <svg class="rydhd h-auto" width="116" height="32" viewBox="0 0 116 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M33.5696 30.8182V11.3182H37.4474V13.7003H37.6229C37.7952 13.3187 38.0445 12.9309 38.3707 12.5369C38.7031 12.1368 39.134 11.8045 39.6634 11.5398C40.1989 11.2689 40.8636 11.1335 41.6577 11.1335C42.6918 11.1335 43.6458 11.4044 44.5199 11.946C45.3939 12.4815 46.0926 13.291 46.6158 14.3743C47.139 15.4515 47.4006 16.8026 47.4006 18.4276C47.4006 20.0095 47.1451 21.3452 46.6342 22.4347C46.1295 23.518 45.4401 24.3397 44.5661 24.8999C43.6982 25.4538 42.7256 25.7308 41.6484 25.7308C40.8852 25.7308 40.2358 25.6046 39.7003 25.3523C39.1709 25.0999 38.737 24.7829 38.3984 24.4013C38.0599 24.0135 37.8014 23.6226 37.6229 23.2287H37.5028V30.8182H33.5696ZM37.4197 18.4091C37.4197 19.2524 37.5367 19.9879 37.7706 20.6158C38.0045 21.2436 38.343 21.733 38.7862 22.0838C39.2294 22.4285 39.768 22.6009 40.402 22.6009C41.0421 22.6009 41.5838 22.4254 42.027 22.0746C42.4702 21.7176 42.8056 21.2251 43.0334 20.5973C43.2673 19.9633 43.3842 19.2339 43.3842 18.4091C43.3842 17.5904 43.2704 16.8703 43.0426 16.2486C42.8149 15.6269 42.4794 15.1406 42.0362 14.7898C41.593 14.4389 41.0483 14.2635 40.402 14.2635C39.7618 14.2635 39.2202 14.4328 38.777 14.7713C38.34 15.1098 38.0045 15.59 37.7706 16.2116C37.5367 16.8333 37.4197 17.5658 37.4197 18.4091ZM49.2427 25.5V11.3182H53.0559V13.7926H53.2037C53.4622 12.9124 53.8961 12.2476 54.5055 11.7983C55.1149 11.3428 55.8166 11.1151 56.6106 11.1151C56.8076 11.1151 57.02 11.1274 57.2477 11.152C57.4754 11.1766 57.6755 11.2105 57.8478 11.2536V14.7436C57.6632 14.6882 57.4077 14.639 57.0815 14.5959C56.7553 14.5528 56.4567 14.5312 56.1859 14.5312C55.6073 14.5312 55.0903 14.6574 54.6348 14.9098C54.1854 15.156 53.8284 15.5007 53.5638 15.9439C53.3052 16.3871 53.176 16.898 53.176 17.4766V25.5H49.2427ZM64.9043 25.777C63.4455 25.777 62.1898 25.4815 61.1373 24.8906C60.0909 24.2936 59.2845 23.4503 58.7182 22.3608C58.1519 21.2652 57.8688 19.9695 57.8688 18.4737C57.8688 17.0149 58.1519 15.7346 58.7182 14.6328C59.2845 13.531 60.0816 12.6723 61.1096 12.0568C62.1437 11.4413 63.3563 11.1335 64.7474 11.1335C65.683 11.1335 66.5539 11.2843 67.3603 11.5859C68.1728 11.8814 68.8806 12.3277 69.4839 12.9247C70.0932 13.5218 70.5672 14.2727 70.9057 15.1776C71.2443 16.0762 71.4135 17.1288 71.4135 18.3352V19.4155H59.4384V16.978H67.7111C67.7111 16.4117 67.588 15.91 67.3418 15.473C67.0956 15.036 66.754 14.6944 66.317 14.4482C65.8861 14.1958 65.3844 14.0696 64.812 14.0696C64.2149 14.0696 63.6856 14.2081 63.2239 14.4851C62.7684 14.7559 62.4114 15.1222 62.1529 15.5838C61.8944 16.0393 61.762 16.5471 61.7559 17.1072V19.4247C61.7559 20.1264 61.8851 20.7327 62.1437 21.2436C62.4083 21.7545 62.7807 22.1484 63.2608 22.4254C63.741 22.7024 64.3103 22.8409 64.9689 22.8409C65.406 22.8409 65.8061 22.7794 66.1692 22.6562C66.5324 22.5331 66.8432 22.3485 67.1018 22.1023C67.3603 21.8561 67.5572 21.5545 67.6927 21.1974L71.3304 21.4375C71.1458 22.3116 70.7672 23.0748 70.1948 23.7273C69.6285 24.3736 68.896 24.8783 67.9974 25.2415C67.1048 25.5985 66.0738 25.777 64.9043 25.777ZM77.1335 6.59091V25.5H73.2003V6.59091H77.1335ZM79.5043 25.5V11.3182H83.4375V25.5H79.5043ZM81.4801 9.49006C80.8954 9.49006 80.3937 9.29616 79.9752 8.90838C79.5628 8.51444 79.3566 8.04356 79.3566 7.49574C79.3566 6.95407 79.5628 6.48935 79.9752 6.10156C80.3937 5.70762 80.8954 5.51065 81.4801 5.51065C82.0649 5.51065 82.5635 5.70762 82.9759 6.10156C83.3944 6.48935 83.6037 6.95407 83.6037 7.49574C83.6037 8.04356 83.3944 8.51444 82.9759 8.90838C82.5635 9.29616 82.0649 9.49006 81.4801 9.49006ZM89.7415 17.3011V25.5H85.8083V11.3182H89.5569V13.8203H89.723C90.037 12.9955 90.5632 12.343 91.3019 11.8629C92.0405 11.3767 92.9361 11.1335 93.9887 11.1335C94.9735 11.1335 95.8322 11.349 96.5647 11.7798C97.2971 12.2107 97.8665 12.8262 98.2728 13.6264C98.679 14.4205 98.8821 15.3684 98.8821 16.4702V25.5H94.9489V17.1719C94.9551 16.304 94.7335 15.6269 94.2841 15.1406C93.8348 14.6482 93.2162 14.402 92.4283 14.402C91.8989 14.402 91.4311 14.5159 91.0249 14.7436C90.6248 14.9714 90.3109 15.3037 90.0831 15.7408C89.8615 16.1716 89.7477 16.6918 89.7415 17.3011ZM107.665 25.777C106.206 25.777 104.951 25.4815 103.898 24.8906C102.852 24.2936 102.045 23.4503 101.479 22.3608C100.913 21.2652 100.63 19.9695 100.63 18.4737C100.63 17.0149 100.913 15.7346 101.479 14.6328C102.045 13.531 102.842 12.6723 103.87 12.0568C104.905 11.4413 106.117 11.1335 107.508 11.1335C108.444 11.1335 109.315 11.2843 110.121 11.5859C110.934 11.8814 111.641 12.3277 112.245 12.9247C112.854 13.5218 113.328 14.2727 113.667 15.1776C114.005 16.0762 114.174 17.1288 114.174 18.3352V19.4155H102.199V16.978H110.472C110.472 16.4117 110.349 15.91 110.103 15.473C109.856 15.036 109.515 14.6944 109.078 14.4482C108.647 14.1958 108.145 14.0696 107.573 14.0696C106.976 14.0696 106.446 14.2081 105.985 14.4851C105.529 14.7559 105.172 15.1222 104.914 15.5838C104.655 16.0393 104.523 16.5471 104.517 17.1072V19.4247C104.517 20.1264 104.646 20.7327 104.905 21.2436C105.169 21.7545 105.542 22.1484 106.022 22.4254C106.502 22.7024 107.071 22.8409 107.73 22.8409C108.167 22.8409 108.567 22.7794 108.93 22.6562C109.293 22.5331 109.604 22.3485 109.863 22.1023C110.121 21.8561 110.318 21.5545 110.454 21.1974L114.091 21.4375C113.907 22.3116 113.528 23.0748 112.956 23.7273C112.389 24.3736 111.657 24.8783 110.758 25.2415C109.866 25.5985 108.835 25.777 107.665 25.777Z" class="np124" fill="currentColor" />
+                <path d="M1 29.5V16.5C1 9.87258 6.37258 4.5 13 4.5C19.6274 4.5 25 9.87258 25 16.5C25 23.1274 19.6274 28.5 13 28.5H12" class="q1i2z" stroke="currentColor" stroke-width="2" />
+                <path d="M5 29.5V16.66C5 12.1534 8.58172 8.5 13 8.5C17.4183 8.5 21 12.1534 21 16.66C21 21.1666 17.4183 24.82 13 24.82H12" class="q1i2z" stroke="currentColor" stroke-width="2" />
+                <circle cx="13" cy="16.5214" r="5" class="np124" fill="currentColor" />
+              </svg>
+            </a>
+            <!-- Logo -->
+          </div>
+          <div class="sm:hidden">
+            <!-- Logo -->
+            <a class="flex-none y9dku taweu inline-block ctc9x focus:outline-hidden d8pr2" href="index.html" aria-label="Preline">
+              <svg class="bj9pa h-auto" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.0835 3.23358C9.88316 3.23358 3.23548 9.8771 3.23548 18.0723V35.5832H0.583496V18.0723C0.583496 8.41337 8.41851 0.583252 18.0835 0.583252C27.7485 0.583252 35.5835 8.41337 35.5835 18.0723C35.5835 27.7312 27.7485 35.5614 18.0835 35.5614H16.7357V32.911H18.0835C26.2838 32.911 32.9315 26.2675 32.9315 18.0723C32.9315 9.8771 26.2838 3.23358 18.0835 3.23358Z" class="np124" fill="currentColor" />
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.0833 8.62162C12.8852 8.62162 8.62666 12.9245 8.62666 18.2879V35.5833H5.97468V18.2879C5.97468 11.5105 11.3713 5.97129 18.0833 5.97129C24.7954 5.97129 30.192 11.5105 30.192 18.2879C30.192 25.0653 24.7954 30.6045 18.0833 30.6045H16.7355V27.9542H18.0833C23.2815 27.9542 27.54 23.6513 27.54 18.2879C27.54 12.9245 23.2815 8.62162 18.0833 8.62162Z" class="np124" fill="currentColor" />
+                <path d="M24.8225 18.1012C24.8225 21.8208 21.8053 24.8361 18.0833 24.8361C14.3614 24.8361 11.3442 21.8208 11.3442 18.1012C11.3442 14.3815 14.3614 11.3662 18.0833 11.3662C21.8053 11.3662 24.8225 14.3815 24.8225 18.1012Z" class="np124" fill="currentColor" />
+              </svg>
+            </a>
+            <!-- Logo -->
+          </div>
+
+          <div class="s5kuw">
+            <!-- Templates Dropdown -->
+            <div class="hs-dropdown  relative  [--scope:window] [--auto-close:inside] inline-flex">
+              <button id="hs-dropdown-preview-navbar" type="button" class="hs-dropdown-toggle  group relative flex lp3ls items-center uev8b m859b edpyz c4t4j bnjlx d298d disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Dropdown">
+                <span class="">
+                  <svg class=" x215h y6rh0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+
+                <span class="absolute -top-0.5 -end-0.5">
+                  <span class="relative flex">
+                    <span class="ykapz absolute inline-flex e9n2b rounded-[999px] fdjxu dark:bg-red-600 e4zvp"></span>
+                    <span class="relative inline-flex n6fqq e7rcu rounded-[999px]"></span>
+                    <span class="rfrdb">Notification</span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Dropdown -->
+              <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 w-full sonuy lwfqs transition-[opacity,margin] duration opacity-0 hidden y77vh overflow-hidden mak94 iwwqw horag rounded-[12px] p6d5j dark:bg-neutral-800 dark:border-neutral-700" role="menu" aria-orientation="vertical" aria-labelledby="hs-dropdown-preview-navbar">
+                <!-- Tab -->
+                <div class="rwnnd ryet4 flex flex-wrap g86xu items-center oskez e1azp iwwqw dark:border-neutral-700">
+                  </div>
+                <!-- End Tab Content -->
+              </div>
+              <!-- End Dropdown -->
+            </div>
+            <!-- End Templates Dropdown -->
+          </div>
+
+          <div class="lg:hidden tpmg8">
+            <!-- Collapse Button Trigger -->
+            <button type="button" class="hs-collapse-toggle dv8pm x9yei inline-flex lp3ls items-center my9gz yymkp at2zb edpyz s6i1l mak94 x3ljb k0ser cirj5 dduyg disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden usqtq" id="hs-pro-emh-collapse" aria-expanded="false" aria-controls="hs-pro-emh" aria-label="Toggle navigation" data-hs-collapse="#hs-pro-emh">
+              <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="12" cy="5" r="1" />
+                <circle cx="12" cy="19" r="1" />
+              </svg>
+            </button>
+            <!-- End Collapse Button Trigger -->
+          </div>
+        </div>
+
+        <div class="hidden lg:block lg:w-full qma5z">
+          <!-- Search Input -->
+          <div class="relative">
+            <div class="absolute psxec i1rbz flex items-center rlfos le4bh epj9p">
+              <svg class="y6rh0 x215h n7lpx" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </div>
+            <input type="text" class="k85d4 utq7k aimp4 qk6zg qg2c7 block w-full nck10 apc4n edpyz rbu8c c4t4j gzwp4 focus:outline-hidden n7a9f jw8en disabled:opacity-50 disabled:pointer-events-none" placeholder="Search or type a command" data-hs-overlay="#hs-pro-dnsm">
+            <div class="hidden absolute psxec m8htk flex items-center le4bh rai17">
+              <button type="button" class="inline-flex y6rh0 lp3ls items-center ckw1y nj29a f1ztf bz0ic focus:outline-hidden ti70c" aria-label="Close">
+                <span class="rfrdb">Close</span>
+                <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m15 9-6 6" />
+                  <path d="m9 9 6 6" />
+                </svg>
+              </button>
+            </div>
+            <div class="absolute psxec m8htk flex items-center rlfos le4bh ns7yz n7lpx">
+              <svg class="y6rh0 qpvtc n7lpx" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+              </svg>
+              <span class="qhw4f">
+                <svg class="y6rh0 qpvtc n7lpx" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" />
+                </svg>
+              </span>
+              <span class="m859b n7lpx">/</span>
+            </div>
+          </div>
+          <!-- End Search Input -->
+        </div>
+
+        <div class="flex r49qf items-center my9gz">
+          <div class="flex items-center">
+            <div class="lg:hidden">
+              <!-- Search Button Icon -->
+              <button type="button" class="inline-flex y6rh0 lp3ls items-center my9gz jxr7s nj29a f1ztf bnjlx focus:outline-hidden d298d" data-hs-overlay="#hs-pro-dnsm">
+                <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </button>
+              <!-- End Search Button Icon -->
+            </div>
+
+            <!-- Notifications Button Icon -->
+            <div class="hs-dropdown [--auto-close:inside] [--placement:bottom-right] relative inline-flex">
+              <div class="hs-tooltip [--placement:bottom] inline-block">
+                <button id="hs-pro-dnnd" type="button" class="hs-tooltip-toggle relative jxr7s inline-flex lp3ls items-center my9gz mak94 ijai8 f1ztf bnjlx d298d nj29a disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Dropdown">
+                  <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                  </svg>
+                  <span class="flex absolute bq7k1 m8htk nnhrf -mt-1.5 -me-1.5">
+                    <span class="ykapz absolute inline-flex e9n2b nj29a fdjxu e4zvp dark:bg-red-600"></span>
+                    <span class="relative preze ogwmn inline-flex lp3ls items-center text-[10px] e7rcu no74a nj29a lw3pa">
+                      2
+                    </span>
+                  </span>
+                </button>
+                <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                  Notifications
+                </span>
+              </div>
+              <!-- End Notifications Button Icon -->
+
+              <!-- Notifications Dropdown -->
+              <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 w-full c47i7 transition-[opacity,margin] duration opacity-0 hidden nnhrf khfq6 r4caq ocfsa wyyiz snxxj bm0ff vgr8s" role="menu" aria-orientation="vertical" aria-labelledby="hs-pro-dnnd">
+                <!-- Header -->
+                <div class="kize3 z3wmw flex g86xu items-center e1azp qpe8j">
+                  <!-- Nav Tab -->
+                  <nav class="flex g26qa" aria-label="Tabs" role="tablist" aria-orientation="horizontal">
+                    <button type="button" class="hs-tab-active:after:bg-secondary hs-tab-active:text-foreground o8oua k85d4 wgwtz relative inline-flex lp3ls items-center my9gz bnjlx f1ztf cihbd yymkp edpyz disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d f1ztf hj22m after:absolute after:-bottom-2 after:inset-x-2 after:z-10 after:h-0.5 after:pointer-events-none disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden active" id="hs-pro-tabs-dnn-item-all" aria-selected="true" data-hs-tab="#hs-pro-tabs-dnn-all" aria-controls="hs-pro-tabs-dnn-all" role="tab">
+                      All
+                    </button>
+                    <button type="button" class="hs-tab-active:after:bg-secondary hs-tab-active:text-foreground o8oua k85d4 wgwtz relative inline-flex lp3ls items-center my9gz bnjlx f1ztf cihbd yymkp edpyz disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d f1ztf hj22m after:absolute after:-bottom-2 after:inset-x-2 after:z-10 after:h-0.5 after:pointer-events-none disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden " id="hs-pro-tabs-dnn-item-archived" aria-selected="false" data-hs-tab="#hs-pro-tabs-dnn-archived" aria-controls="hs-pro-tabs-dnn-archived" role="tab">
+                      Archived
+                    </button>
+                  </nav>
+                  <!-- End Nav Tab -->
+
+                  <!-- Notifications Button Icon -->
+                  <div class="hs-tooltip relative inline-block a3olr">
+                    <a class="hs-tooltip-toggle mxukx inline-flex lp3ls items-center my9gz nj29a mak94 ijai8 f1ztf bnjlx disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d" href="https://preline.co/pro/dashboard/account-profile.html">
+                      <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </a>
+                    <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                      Preferences
+                    </span>
+                  </div>
+                  <!-- End Notifications Button Icon -->
+                </div>
+                <!-- End Header -->
+
+                <!-- Tab Content -->
+                <div id="hs-pro-tabs-dnn-all" role="tabpanel" aria-labelledby="hs-pro-tabs-dnn-item-all">
+                  <div class="xpa2b overflow-y-auto overflow-hidden [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-none [&::-webkit-scrollbar-track]:bg-scrollbar-track [&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb">
+                    <ul class="divide-y divide-dropdown-divider">
+                      <!-- List Item -->
+                      <li class="relative group w-full flex haw2c m4rra nck10 zorzx">
+                        <div class="relative y6rh0">
+                          <img class="y6rh0 jxr7s nj29a" src="public/img/photo-1659482634023-2c4fda99ac0c--q2118f8306b.jpg" alt="Avatar">
+                          <span class="absolute j2udc -start-3 n6fqq z0w76 nj29a"></span>
+                        </div>
+                        <div class="t6ue9">
+                          <p class="m859b f1ztf">
+                            2 hours ago
+                          </p>
+
+                          <span class="block yymkp at2zb c4t4j">
+                            Eilis Warner
+                          </span>
+                          <p class="yymkp f1ztf">
+                            changed an issue from 'in Progress' to 'Review'
+                          </p>
+                        </div>
+
+                        <div>
+                          <div class="sm:group-hover:opacity-100 sm:opacity-0 sm:absolute p9vqs k8nyu">
+                            <!-- Segment Button Group -->
+                            <div class="inline-block w6a1b fepth mak94 doa28 edpyz cirj5 a38gk gj74m">
+                              <div class="flex items-center">
+                                <div class="hs-tooltip relative inline-block">
+                                  <button type="button" class="hs-tooltip-toggle mxukx flex y6rh0 lp3ls items-center f1ztf bnjlx cihbd ftf66 disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d">
+                                    <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <polyline points="9 11 12 14 22 4" />
+                                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                                    </svg>
+                                    <svg class="y6rh0 x215h hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <rect width="18" height="18" x="3" y="3" rx="2" />
+                                      <path d="M8 12h8" />
+                                    </svg>
+                                  </button>
+                                  <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                                    Mark this notification as read
+                                  </span>
+                                </div>
+                                <div class="hs-tooltip relative inline-block">
+                                  <button type="button" class="hs-tooltip-toggle mxukx flex y6rh0 lp3ls items-center f1ztf bnjlx cihbd ftf66 disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d">
+                                    <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <rect width="20" height="5" x="2" y="4" rx="2" />
+                                      <path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9" />
+                                      <path d="M10 13h4" />
+                                    </svg>
+                                  </button>
+                                  <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                                    Archive this notification
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- End Segment Button Group -->
+                          </div>
+                        </div>
+                      </li>
+                      <!-- End List Item -->
+
+                      <!-- List Item -->
+                      <li class="relative group w-full flex haw2c m4rra  zorzx">
+                        <div class="relative y6rh0">
+                          <span class="flex y6rh0 lp3ls items-center jxr7s s6i1l mak94 x3ljb k0ser yymkp ctc9x nj29a cirj5">
+                            C
+                          </span>
+                        </div>
+                        <div class="t6ue9">
+                          <p class="m859b f1ztf">
+                            3 days ago
+                          </p>
+
+                          <span class="block yymkp at2zb c4t4j">
+                            Clara Becker
+                          </span>
+                          <p class="yymkp f1ztf">
+                            mentioned you in a zkky3
+                          </p>
+                          <div class="vbvcb">
+                            <blockquote class="q1fho jg3pg mjfwa yymkp f1ztf">
+                              Nice work, love! You really nailed it. Keep it up!
+                            </blockquote>
+                          </div>
+                        </div>
+
+                        <div>
+                          <div class="sm:group-hover:opacity-100 sm:opacity-0 sm:absolute p9vqs k8nyu">
+                            <!-- Segment Button Group -->
+                            <div class="inline-block w6a1b fepth mak94 doa28 edpyz cirj5 a38gk gj74m">
+                              <div class="flex items-center">
+                                <div class="hs-tooltip relative inline-block">
+                                  <button type="button" class="hs-tooltip-toggle mxukx flex y6rh0 lp3ls items-center f1ztf bnjlx cihbd ftf66 disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d">
+                                    <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <polyline points="9 11 12 14 22 4" />
+                                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                                    </svg>
+                                    <svg class="y6rh0 x215h hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <rect width="18" height="18" x="3" y="3" rx="2" />
+                                      <path d="M8 12h8" />
+                                    </svg>
+                                  </button>
+                                  <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                                    Mark this notification as read
+                                  </span>
+                                </div>
+                                <div class="hs-tooltip relative inline-block">
+                                  <button type="button" class="hs-tooltip-toggle mxukx flex y6rh0 lp3ls items-center f1ztf bnjlx cihbd ftf66 disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d">
+                                    <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <rect width="20" height="5" x="2" y="4" rx="2" />
+                                      <path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9" />
+                                      <path d="M10 13h4" />
+                                    </svg>
+                                  </button>
+                                  <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                                    Archive this notification
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- End Segment Button Group -->
+                          </div>
+                        </div>
+                      </li>
+                      <!-- End List Item -->
+
+                      <!-- List Item -->
+                      <li class="relative group w-full flex haw2c m4rra  zorzx">
+                        <div class="relative y6rh0">
+                          <span class="flex y6rh0 lp3ls items-center jxr7s s6i1l mak94 x3ljb k0ser yymkp ctc9x nj29a cirj5">
+                            P
+                          </span>
+                        </div>
+                        <div class="t6ue9">
+                          <p class="m859b f1ztf">
+                            5 Jan 2023
+                          </p>
+
+                          <span class="block yymkp at2zb c4t4j">
+                            New Update&nbsp;on Preline
+                          </span>
+                          <p class="yymkp f1ztf">
+                            Add yourself to our new â€œHire Pageâ€. Let visitors know youâ€™re open to freelance or full-time work.
+                          </p>
+                          <a class="vbvcb g17jp inline-flex items-center mak94 doa28 ictpa dduyg ben43 focus:outline-hidden usqtq" href="#">
+                            <img class="sxa3z sz63o fy2yn edpyz" src="public/img/photo-1670272505340-d906d8d77d03--q367ef53111.jpg" alt="Avatar">
+                            <div class="t6ue9 rjeqd cti9j">
+                              <p class="yymkp at2zb c4t4j">
+                                Get hired!
+                              </p>
+                              <p class="inline-flex items-center jdzig yymkp f1ztf">
+                                Get started
+                                <svg class="y6rh0 x215h a38gk oph6i group-hover:translate-x-1 group-focus:translate-x-1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="m9 18 6-6-6-6" />
+                                </svg>
+                              </p>
+                            </div>
+                          </a>
+                        </div>
+
+                        <div>
+                          <div class="sm:group-hover:opacity-100 sm:opacity-0 sm:absolute p9vqs k8nyu">
+                            <!-- Segment Button Group -->
+                            <div class="inline-block w6a1b fepth mak94 doa28 edpyz cirj5 a38gk gj74m">
+                              <div class="flex items-center">
+                                <div class="hs-tooltip relative inline-block">
+                                  <button type="button" class="hs-tooltip-toggle mxukx flex y6rh0 lp3ls items-center f1ztf bnjlx cihbd ftf66 disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d">
+                                    <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <polyline points="9 11 12 14 22 4" />
+                                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                                    </svg>
+                                    <svg class="y6rh0 x215h hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <rect width="18" height="18" x="3" y="3" rx="2" />
+                                      <path d="M8 12h8" />
+                                    </svg>
+                                  </button>
+                                  <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                                    Mark this notification as read
+                                  </span>
+                                </div>
+                                <div class="hs-tooltip relative inline-block">
+                                  <button type="button" class="hs-tooltip-toggle mxukx flex y6rh0 lp3ls items-center f1ztf bnjlx cihbd ftf66 disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d">
+                                    <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <rect width="20" height="5" x="2" y="4" rx="2" />
+                                      <path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9" />
+                                      <path d="M10 13h4" />
+                                    </svg>
+                                  </button>
+                                  <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                                    Archive this notification
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- End Segment Button Group -->
+                          </div>
+                        </div>
+                      </li>
+                      <!-- End List Item -->
+
+                      <!-- List Item -->
+                      <li class="relative group w-full flex haw2c m4rra  zorzx">
+                        <div class="relative y6rh0">
+                          <span class="flex y6rh0 lp3ls items-center jxr7s s6i1l mak94 x3ljb k0ser yymkp ctc9x nj29a cirj5">
+                            P
+                          </span>
+                        </div>
+                        <div class="t6ue9">
+                          <p class="m859b f1ztf">
+                            5 Jan 2023
+                          </p>
+
+                          <span class="block yymkp at2zb c4t4j">
+                            Weâ€™re updating our Privacy Policy as of 10th January 2023.content
+                          </span>
+                          <p>
+                            <a class="inline-flex items-center jdzig yymkp s7mjk qiza1 lpc02 at2zb focus:outline-hidden jnkmc" href="#">
+                              Learn more
+                              <svg class="y6rh0 x215h a38gk oph6i group-hover:translate-x-1 group-focus:translate-x-1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m9 18 6-6-6-6" />
+                              </svg>
+                            </a>
+                          </p>
+                        </div>
+
+                        <div>
+                          <div class="sm:group-hover:opacity-100 sm:opacity-0 sm:absolute p9vqs k8nyu">
+                            <!-- Segment Button Group -->
+                            <div class="inline-block w6a1b fepth mak94 doa28 edpyz cirj5 a38gk gj74m">
+                              <div class="flex items-center">
+                                <div class="hs-tooltip relative inline-block">
+                                  <button type="button" class="hs-tooltip-toggle mxukx flex y6rh0 lp3ls items-center f1ztf bnjlx cihbd ftf66 disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d">
+                                    <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <polyline points="9 11 12 14 22 4" />
+                                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                                    </svg>
+                                    <svg class="y6rh0 x215h hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <rect width="18" height="18" x="3" y="3" rx="2" />
+                                      <path d="M8 12h8" />
+                                    </svg>
+                                  </button>
+                                  <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                                    Mark this notification as read
+                                  </span>
+                                </div>
+                                <div class="hs-tooltip relative inline-block">
+                                  <button type="button" class="hs-tooltip-toggle mxukx flex y6rh0 lp3ls items-center f1ztf bnjlx cihbd ftf66 disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d">
+                                    <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <rect width="20" height="5" x="2" y="4" rx="2" />
+                                      <path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9" />
+                                      <path d="M10 13h4" />
+                                    </svg>
+                                  </button>
+                                  <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                                    Archive this notification
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- End Segment Button Group -->
+                          </div>
+                        </div>
+                      </li>
+                      <!-- End List Item -->
+
+                      <!-- List Item -->
+                      <li class="relative group w-full flex haw2c m4rra nck10 zorzx">
+                        <div class="relative y6rh0">
+                          <img class="y6rh0 jxr7s nj29a" src="public/img/photo-1614880353165-e56fac2ea9a8--q2118f8306b.jpg" alt="Avatar">
+                          <span class="absolute j2udc -start-3 n6fqq z0w76 nj29a"></span>
+                        </div>
+                        <div class="t6ue9">
+                          <p class="m859b f1ztf">
+                            31 Dec 2022
+                          </p>
+
+                          <span class="block yymkp at2zb c4t4j">
+                            Rubia Walter
+                          </span>
+                          <p class="yymkp f1ztf">
+                            Joined the Slack group HS Team
+                          </p>
+                        </div>
+
+                        <div>
+                          <div class="sm:group-hover:opacity-100 sm:opacity-0 sm:absolute p9vqs k8nyu">
+                            <!-- Segment Button Group -->
+                            <div class="inline-block w6a1b fepth mak94 doa28 edpyz cirj5 a38gk gj74m">
+                              <div class="flex items-center">
+                                <div class="hs-tooltip relative inline-block">
+                                  <button type="button" class="hs-tooltip-toggle mxukx flex y6rh0 lp3ls items-center f1ztf bnjlx cihbd ftf66 disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d">
+                                    <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <polyline points="9 11 12 14 22 4" />
+                                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                                    </svg>
+                                    <svg class="y6rh0 x215h hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <rect width="18" height="18" x="3" y="3" rx="2" />
+                                      <path d="M8 12h8" />
+                                    </svg>
+                                  </button>
+                                  <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                                    Mark this notification as read
+                                  </span>
+                                </div>
+                                <div class="hs-tooltip relative inline-block">
+                                  <button type="button" class="hs-tooltip-toggle mxukx flex y6rh0 lp3ls items-center f1ztf bnjlx cihbd ftf66 disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden d298d">
+                                    <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <rect width="20" height="5" x="2" y="4" rx="2" />
+                                      <path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9" />
+                                      <path d="M10 13h4" />
+                                    </svg>
+                                  </button>
+                                  <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 inline-block absolute l2ewm le4bh k85d4 zqj33 n7c39 mak94 sgbfs m859b hq333 edpyz" role="tooltip">
+                                    Archive this notification
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- End Segment Button Group -->
+                          </div>
+                        </div>
+                      </li>
+                      <!-- End List Item -->
+                    </ul>
+                    <!-- End List Group -->
+                  </div>
+
+                  <!-- Footer -->
+                  <div class="rm4xc r4caq qpe8j">
+                    <a class="en2kw flex lp3ls items-center my9gz yymkp f1ztf at2zb bcmv4 bz0ic focus:outline-hidden tspd1" href="#">
+                      <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 7 17l-5-5" />
+                        <path d="m22 10-7.5 7.5L13 16" />
+                      </svg>
+                      Mark all as read
+                    </a>
+                  </div>
+                  <!-- End Footer -->
+                </div>
+                <!-- End Tab Content -->
+
+                <!-- Tab Content -->
+                <div id="hs-pro-tabs-dnn-archived" class="hidden" role="tabpanel" aria-labelledby="hs-pro-tabs-dnn-item-archived">
+                  <!-- Empty State -->
+                  <div class="zorzx min-h-[533px] flex flex-col lp3ls items-center rm4xc">
+                    <svg class="lbufi mx-auto xsmwa" width="178" height="90" viewBox="0 0 178 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="27" y="50.5" width="124" height="39" rx="7.5" fill="currentColor" class="m7x7r pkoz1" />
+                      <rect x="27" y="50.5" width="124" height="39" rx="7.5" stroke="currentColor" class="u2wsf pkoz1" />
+                      <rect x="34.5" y="58" width="24" height="24" rx="4" fill="currentColor" class="hbsxh pkoz1" />
+                      <rect x="66.5" y="61" width="60" height="6" rx="3" fill="currentColor" class="hbsxh pkoz1" />
+                      <rect x="66.5" y="73" width="77" height="6" rx="3" fill="currentColor" class="hbsxh pkoz1" />
+                      <rect x="19.5" y="28.5" width="139" height="39" rx="7.5" fill="currentColor" class="m7x7r" />
+                      <rect x="19.5" y="28.5" width="139" height="39" rx="7.5" stroke="currentColor" class="u2wsf" />
+                      <rect x="27" y="36" width="24" height="24" rx="4" fill="currentColor" class="hbsxh" />
+                      <rect x="59" y="39" width="60" height="6" rx="3" fill="currentColor" class="hbsxh" />
+                      <rect x="59" y="51" width="92" height="6" rx="3" fill="currentColor" class="hbsxh" />
+                      <g filter="url(#filter15)">
+                        <rect x="12" y="6" width="154" height="40" rx="8" fill="currentColor" class="m7x7r" shape-rendering="crispEdges" />
+                        <rect x="12.5" y="6.5" width="153" height="39" rx="7.5" stroke="currentColor" class="u2wsf" shape-rendering="crispEdges" />
+                        <rect x="20" y="14" width="24" height="24" rx="4" fill="currentColor" class="hbsxh" />
+                        <rect x="52" y="17" width="60" height="6" rx="3" fill="currentColor" class="hbsxh" />
+                        <rect x="52" y="29" width="106" height="6" rx="3" fill="currentColor" class="hbsxh" />
+                      </g>
+                      <defs>
+                        <filter id="filter15" x="0" y="0" width="178" height="64" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                          <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                          <feOffset dy="6" />
+                          <feGaussianBlur stdDeviation="6" />
+                          <feComposite in2="hardAlpha" operator="out" />
+                          <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.03 0" />
+                          <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1187_14810" />
+                          <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1187_14810" result="shape" />
+                        </filter>
+                      </defs>
+                    </svg>
+
+                    <div class="tj08a mx-auto">
+                      <p class="vbvcb at2zb c4t4j">
+                        No archived notifications
+                      </p>
+                      <p class="x57ta yymkp f1ztf">
+                        No data here yet. We will notify you when there's an update.
+                      </p>
+                    </div>
+
+                    <a class="abuy9 aimp4 inline-flex items-center my9gz m859b at2zb edpyz s6i1l mak94 x3ljb k0ser cirj5 dduyg disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden usqtq" href="#">
+                      Notifications settings
+                    </a>
+                  </div>
+                  <!-- End Empty State -->
+                </div>
+                <!-- End Tab Content -->
+              </div>
+            </div>
+            <!-- End Notifications Dropdown -->
+          </div>
+
+          <div class="hidden sm:block qv67n dcm7m veyod u2lz3"></div>
+
+          <div class="x9yei">
+            <!-- Account Dropdown -->
+            <div class="hs-dropdown  inline-flex   [--strategy:absolute] [--auto-close:inside] [--placement:bottom-right] relative m4rra">
+              <button id="hs-dnad" type="button" class="inline-flex y6rh0 items-center i220p m4rra nj29a focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Dropdown">
+                <img class="y6rh0 jxr7s uuw91 nj29a" src="public/img/photo-1659482633369-9fe69af50bfb--q2118f8306b.jpg" alt="Avatar">
+                <span class="t6ue9 hidden lg:block">
+                  <span class="yymkp at2zb c4t4j">
+                    James Collison
+                  </span>
+                </span>
+              </button>
+
+              <!-- Account Dropdown -->
+              <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 nhgow transition-[opacity,margin] duration opacity-0 hidden le4bh khfq6 mak94 ocfsa ictpa p6d5j" role="menu" aria-orientation="vertical" aria-labelledby="hs-dnad">
+                <div class="i0yn8 e1azp qpe8j">
+                  <a class="abuy9 aimp4 flex items-center h7z6o edpyz yymkp j6b7h ibg9k disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden mhymu" href="https://preline.co/pro/dashboard/user-profile-my-profile.html">
+                    <img class="y6rh0 uev8b nj29a" src="public/img/photo-1659482633369-9fe69af50bfb--q2118f8306b.jpg" alt="Avatar">
+
+                    <div class="t6ue9">
+                      <span class="yymkp ctc9x c4t4j">
+                        James Collison
+                      </span>
+                      <p class="m859b f1ztf">
+                        Preline@HS
+                      </p>
+                    </div>
+                  </a>
+                </div>
+                <div class="i0yn8">
+                  <a class="flex items-center h7z6o abuy9 aimp4 edpyz yymkp j6b7h ibg9k disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden mhymu" href="#">
+                    <svg class="y6rh0 uituw x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="20" height="14" x="2" y="5" rx="2" />
+                      <line x1="2" x2="22" y1="10" y2="10" />
+                    </svg>
+                    Billing
+                  </a>
+                  <a class="flex items-center h7z6o abuy9 aimp4 edpyz yymkp j6b7h ibg9k disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden mhymu" href="#">
+                    <svg class="y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    Settings
+                  </a>
+                  <a class="flex items-center h7z6o abuy9 aimp4 edpyz yymkp j6b7h ibg9k disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden mhymu" href="#">
+                    <svg class="y6rh0 uituw x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    My account
+                  </a>
+                </div>
+                <div class="cti9j duho7 t9t95 qpe8j">
+                  <!-- Switch/Toggle -->
+                  <div class="flex flex-wrap g86xu items-center osjzw">
+                    <label for="hs-pro-dnaddm" class="flex-1 cursor-pointer yymkp c4t4j">Dark mode</label>
+                    <label for="hs-pro-dnaddm" class="relative inline-block kt38x sbh9t cursor-pointer">
+                      <input data-hs-theme-switch type="checkbox" id="hs-pro-dnaddm" class="peer rfrdb">
+                      <span class="absolute inset-0 ahypv nj29a or0bq kvtja oph6i peer-checked:bg-primary-checked peer-disabled:opacity-50 peer-disabled:pointer-events-none"></span>
+                      <span class="absolute ue5ra yhwv2 -translate-y-1/2 optiv gmo32 nj29a r2y2l rag2u kvtja oph6i peer-checked:translate-x-full"></span>
+                    </label>
+                  </div>
+                  <!-- End Switch/Toggle -->
+                </div>
+                <div class="i0yn8">
+                  <a class="flex items-center h7z6o abuy9 aimp4 edpyz yymkp j6b7h ibg9k disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden mhymu" href="#">
+                    Customization
+                    <div class="ms-auto">
+                      <span class="ms-auto inline-flex items-center sfwe3 xasg9 qn2or ftf66 text-[10px] riaws at2zb nck10 h3ns9">
+                        New
+                      </span>
+                    </div>
+                  </a>
+                  <a class="flex items-center h7z6o abuy9 aimp4 edpyz yymkp j6b7h ibg9k disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden mhymu" href="#">
+                    Manage team
+                  </a>
+                  <a class="flex items-center h7z6o abuy9 aimp4 edpyz yymkp j6b7h ibg9k disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden mhymu" href="#">
+                    Sign out
+                  </a>
+                </div>
+                <div class="i0yn8 r4caq qpe8j">
+                  <button type="button" class="flex uituw h7z6o abuy9 aimp4 w-full edpyz yymkp j6b7h ibg9k disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden mhymu" data-hs-overlay="#hs-pro-dasadam">
+                    <svg class="y6rh0 x215h uituw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M8 12h8" />
+                      <path d="M12 8v8" />
+                    </svg>
+                    Add team account
+                  </button>
+                </div>
+              </div>
+              <!-- End Account Dropdown -->
+            </div>
+            <!-- End Account Dropdown -->
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="relative xbrjb e1azp ow82r">
+      <div class="max-w-[85rem] flex flex-wrap g86xu osjzw d8ttz items-center w-full mx-auto gecu0 cti9j gwqpr c4mnv">
+        <!-- Nav Links -->
+        <div class="d8ttz t6ue9 lg:basis-auto fszd6">
+          <!-- Collapse -->
+          <div id="hs-pro-emh" class="hs-collapse hidden overflow-hidden bfnp5 d5ksw lg:block" aria-labelledby="hs-pro-emh-collapse" role="region">
+            <div class="overflow-hidden overflow-y-auto max-h-[75vh] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-none [&::-webkit-scrollbar-track]:bg-scrollbar-track [&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb0">
+              <div class="lg:flex lg:items-center k9lgk abuy9 djzsj space-y-1 lg:space-y-0">
+                <!-- Link -->
+                <a class="flex h7z6o myank abuy9 aimp4 w-full lg:w-auto items-center yymkp m4rra hbi2l edpyz bx00e disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden hb5gy bg-navbar-nav-active " href="index.html">
+                  <svg class="lg:hidden y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                    <path d="M3 6h18" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                  Overview
+                </a>
+                <!-- End Link -->
+
+                <!-- Dropdown Link -->
+                <div class="hs-dropdown [--strategy:static] lg:[--strategy:fixed] [--adaptive:none] lg:[--adaptive:adaptive] lg:[--trigger:hover] lg:inline-block">
+                  <!-- Link -->
+                  <button id="hs-pro-enlpd" type="button" class="hs-dropdown-toggle flex h7z6o myank abuy9 aimp4 w-full lg:w-auto items-center yymkp m4rra hbi2l edpyz bx00e disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden hb5gy  " aria-haspopup="menu" aria-expanded="false" aria-label="Dropdown">
+                    <svg class="lg:hidden y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z" />
+                      <path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9" />
+                      <path d="M12 3v6" />
+                    </svg>
+                    Products
+                    <svg class="hs-dropdown-open:-rotate-180 lg:hs-dropdown-open:rotate-0 d5ksw ms-auto u8cp4 y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                  <!-- End Link -->
+
+                  <!-- Dropdown Menu -->
+                  <div class="hs-dropdown-menu transition-[opacity,margin] duration-[0.1ms] lg:duration-[150ms] hs-dropdown-open:opacity-100 opacity-0 relative w-full hqzfs hidden nnhrf top-full t8wsc p2as9 tflro shvck t9ba4 ifam8 cg7gk before:absolute before:-top-4 before:start-0 before:w-full before:h-5 lg:after:hidden after:absolute after:top-1 after:start-4.5 after:h-[calc(100%-4px)] after:border-s after:border-navbar-nav-list-divider" role="menu" aria-orientation="vertical" aria-labelledby="hs-pro-enlpd" tabindex="-1">
+                    <div class="i0yn8 space-y-0.5">
+                      <!-- Link -->
+                      <a class="group abuy9 aimp4 flex items-center h7z6o yymkp hbi2l bx00e focus:outline-hidden hb5gy edpyz  " href="products.html">
+                        Overview
+                      </a>
+                      <!-- End Link -->
+
+                      <!-- Link -->
+                      <a class="group abuy9 aimp4 flex items-center h7z6o yymkp hbi2l bx00e focus:outline-hidden hb5gy edpyz  " href="product-details.html">
+                        Product Details
+                      </a>
+                      <!-- End Link -->
+
+                      <!-- Link -->
+                      <a class="group abuy9 aimp4 flex items-center h7z6o yymkp hbi2l bx00e focus:outline-hidden hb5gy edpyz  " href="product-details.html">
+                        Product Details
+                      </a>
+                      <!-- End Link -->
+                    </div>
+                  </div>
+                  <!-- End Dropdown Menu -->
+                </div>
+                <!-- End Dropdown Link -->
+
+                <!-- Dropdown Link -->
+                <div class="hs-dropdown [--strategy:static] lg:[--strategy:fixed] [--adaptive:none] lg:[--adaptive:adaptive] lg:[--trigger:hover] lg:inline-block">
+                  <!-- Link -->
+                  <button id="hs-pro-enlod" type="button" class="hs-dropdown-toggle flex h7z6o myank abuy9 aimp4 w-full lg:w-auto items-center yymkp m4rra hbi2l edpyz bx00e disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden hb5gy  " aria-haspopup="menu" aria-expanded="false" aria-label="Dropdown">
+                    <svg class="lg:hidden y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14.5 22H18a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <path d="M2.97 13.12c-.6.36-.97 1.02-.97 1.74v3.28c0 .72.37 1.38.97 1.74l3 1.83c.63.39 1.43.39 2.06 0l3-1.83c.6-.36.97-1.02.97-1.74v-3.28c0-.72-.37-1.38-.97-1.74l-3-1.83a1.97 1.97 0 0 0-2.06 0l-3 1.83Z" />
+                      <path d="m7 17-4.74-2.85" />
+                      <path d="m7 17 4.74-2.85" />
+                      <path d="M7 17v5" />
+                    </svg>
+                    Orders <span class="wq0f5 o8oua inline-flex items-center i220p m859b at2zb m9icp cgphd nj29a dark:bg-primary-500/10 dark:text-primary-500">+1</span>
+                    <svg class="hs-dropdown-open:-rotate-180 lg:hs-dropdown-open:rotate-0 d5ksw ms-auto u8cp4 y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                  <!-- End Link -->
+
+                  <!-- Dropdown Menu -->
+                  <div class="hs-dropdown-menu transition-[opacity,margin] duration-[0.1ms] lg:duration-[150ms] hs-dropdown-open:opacity-100 opacity-0 relative w-full hqzfs hidden nnhrf top-full t8wsc p2as9 tflro shvck t9ba4 ifam8 cg7gk before:absolute before:-top-4 before:start-0 before:w-full before:h-5 lg:after:hidden after:absolute after:top-1 after:start-4.5 after:h-[calc(100%-4px)] after:border-s after:border-navbar-nav-list-divider" role="menu" aria-orientation="vertical" aria-labelledby="hs-pro-enlod" tabindex="-1">
+                    <div class="i0yn8 space-y-0.5">
+                      <!-- Link -->
+                      <a class="group abuy9 aimp4 flex items-center h7z6o yymkp hbi2l bx00e focus:outline-hidden hb5gy edpyz  " href="orders.html">
+                        Overview
+                      </a>
+                      <!-- End Link -->
+
+                      <!-- Link -->
+                      <a class="group abuy9 aimp4 flex items-center h7z6o yymkp hbi2l bx00e focus:outline-hidden hb5gy edpyz  " href="purchase-orders.html">
+                        Purchase Orders <span class="wq0f5 o8oua inline-flex items-center i220p m859b at2zb m9icp cgphd nj29a dark:bg-primary-500/10 dark:text-primary-500">New</span>
+                      </a>
+                      <!-- End Link -->
+
+                      <!-- Link -->
+                      <a class="group abuy9 aimp4 flex items-center h7z6o yymkp hbi2l bx00e focus:outline-hidden hb5gy edpyz  " href="order-details.html">
+                        Order Details
+                      </a>
+                      <!-- End Link -->
+                    </div>
+                  </div>
+                  <!-- End Dropdown Menu -->
+                </div>
+                <!-- End Dropdown Link -->
+
+                <!-- Link -->
+                <a class="flex h7z6o myank abuy9 aimp4 w-full lg:w-auto items-center yymkp m4rra hbi2l edpyz bx00e disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden hb5gy  " href="../../pro/ecommerce/referrals.html">
+                  <svg class="lg:hidden y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m16 3 4 4-4 4" />
+                    <path d="M20 7H4" />
+                    <path d="m8 21-4-4 4-4" />
+                    <path d="M4 17h16" />
+                  </svg>
+                  Referrals
+                </a>
+                <!-- End Link -->
+
+                <!-- Link -->
+                <a class="flex h7z6o myank abuy9 aimp4 w-full lg:w-auto items-center yymkp m4rra hbi2l edpyz bx00e disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden hb5gy  " href="reviews.html">
+                  <svg class="lg:hidden y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                  Reviews
+                </a>
+                <!-- End Link -->
+
+                <!-- Link -->
+                <a class="flex h7z6o myank abuy9 aimp4 w-full lg:w-auto items-center yymkp m4rra hbi2l edpyz bx00e disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden hb5gy  " href="discounts.html">
+                  <svg class="lg:hidden y6rh0 x215h" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+                    <path d="m15 9-6 6" />
+                    <path d="M9 9h.01" />
+                    <path d="M15 15h.01" />
+                  </svg>
+                  Discounts
+                </a>
+                <!-- End Link -->
+              </div>
+            </div>
+          </div>
+          <!-- End Collapse -->
+        </div>
+        <!-- End Nav Links -->
+
+        <div class="hidden lg:block">
+          
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- ========== END HEADER ========== -->
+
+  <!-- ========== MAIN CONTENT ========== -->
+
+
+  <!-- JS PLUGINS -->
+  <!-- Required plugins -->
+  <script src="public/vendor/preline/dist/index--q94ba4b280b.js"></script>
+  <!-- Clipboard -->
+  <script src="public/vendor/clipboard/dist/clipboard.min.js"></script>
+  <script src="public/js/hs-copy-clipboard-helper.js"></script>
+
+  <script src="public/js/hs-unavailable-color-themes.js"></script>
+  <script>
+    (function () {
+      const unavailableColorThemes = window.HS_UNAVAILABLE_COLOR_THEMES;
+
+      const pathname = window.location.pathname;
+      let reducedThemes = [];
+      let defaultTheme = "default";
+      const themesDefaults = {
+        "default": "blue",
+        "harvest": "amber",
+        "retro": "fuchsia",
+        "ocean": "cyan",
+        "autumn": "yellow",
+        "moon": "gray",
+        "bubblegum": "pink",
+        "cashmere": "mauve",
+        "olive": "avocado",
+      };
+      let defaultBrand = "blue";
+      let defaultFont = "sans";
+
+      let currentTheme = defaultTheme;
+      let currentBrand = defaultBrand;
+      let currentFont = defaultFont;
+
+      for (const [key_i, value_i] of Object.entries(unavailableColorThemes)) {
+        const { theme, excludes } = value_i;
+
+        if (pathname.includes(key_i)) {
+          defaultTheme = theme;
+
+          if (Array.isArray(excludes)) {
+            reducedThemes = excludes;
+            break;
+          } else {
+            const result = [];
+
+            if (excludes['*']) result.push(...excludes['*']);
+
+            for (const [key_j, value_j] of Object.entries(excludes)) {
+              if (key_j !== '*' && pathname.includes(key_j)) result.push(...value_j);
+            }
+
+            reducedThemes = result;
+            break;
+          }
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        (function () {
+          const globalColorThemeSwitchers = document.querySelectorAll('[data-hs-global-color-theme] input[type="radio"]');
+
+          if (!globalColorThemeSwitchers.length) return;
+
+          const colorTheme = localStorage.getItem('hs-clipboard-theme');
+          if (!colorTheme) localStorage.setItem("hs-clipboard-theme", defaultTheme);
+          let predefinedColorTheme = null;
+
+          globalColorThemeSwitchers.forEach((el) => {
+            if (el.value === colorTheme && !reducedThemes.includes(el.value)) predefinedColorTheme = el;
+
+            if (reducedThemes.includes(el.value)) {
+              el.disabled = true;
+              el.closest('.group').classList.add('my57n', 'rlfos');
+            }
+
+            el.addEventListener('change', (evt) => {
+              const html = document.querySelector('html');
+              const value = evt.target.value;
+
+              localStorage.setItem('hs-clipboard-theme', value);
+              html.setAttribute('data-theme', `theme-${value}`);
+
+              window.dispatchEvent(new CustomEvent('on-hs-color-theme-change', {
+                detail: {
+                  target: html,
+                  value: value,
+                },
+              }));
+
+              currentTheme = value;
+              currentBrand = themesDefaults[currentTheme];
+
+              generateVariables(currentTheme, currentBrand);
+
+
+              const themes = Array.from(document.querySelectorAll(`[data-hs-global-color-theme] input[value="${currentTheme}"]`));
+              const brands = Array.from(document.querySelectorAll(`[data-hs-global-brand] input[value="${currentBrand}"]`));
+
+              themes.filter((theme) => theme !== el).forEach((theme) => {
+                theme.checked = true;
+              });
+
+              brands.forEach((brand) => {
+                brand.checked = true;
+              });
+
+              brands[0].dispatchEvent(new Event("change", { bubbles: true }));
+            });
+          });
+
+          if (!predefinedColorTheme) {
+            predefinedColorTheme = Array.from(globalColorThemeSwitchers).find((el) => el.value === defaultTheme);
+            predefinedColorTheme.checked = true;
+          } else {
+            predefinedColorTheme.checked = true;
+          }
+
+          currentTheme = predefinedColorTheme.value;
+        })();
+
+        (function () {
+          const globalBrandSwitchers = document.querySelectorAll('[data-hs-global-brand] input[type="radio"]');
+
+          if (!globalBrandSwitchers.length) return;
+
+          let globalBrand = localStorage.getItem("hs-clipboard-brand") ?? themesDefaults[currentTheme];
+          localStorage.setItem("hs-clipboard-brand", globalBrand);
+          let predefinedBrand = null;
+
+          globalBrandSwitchers.forEach((el) => {
+            if (el.value === globalBrand) predefinedBrand = el;
+
+            el.addEventListener('change', (evt) => {
+              const html = document.querySelector('html');
+              const value = evt.target.value;
+
+              localStorage.setItem('hs-clipboard-brand', value);
+              html.setAttribute('data-brand', value);
+
+              window.dispatchEvent(new CustomEvent('on-hs-brand-change', {
+                detail: {
+                  target: html,
+                  value: value,
+                },
+              }));
+
+              currentBrand = value;
+
+              generateVariables(currentTheme, currentBrand);
+            });
+          });
+
+          if (!predefinedBrand) {
+            predefinedBrand = Array.from(globalBrandSwitchers).find((el) => {
+              console.log(el.value, globalBrand);
+
+              return el.value === globalBrand;
+            });
+            predefinedBrand.checked = true;
+          } else {
+            predefinedBrand.checked = true;
+          }
+
+          currentBrand = predefinedBrand.value;
+
+          generateVariables(currentTheme, currentBrand);
+        })();
+
+        (function () {
+          const globalFontSwitchers = document.querySelectorAll('[data-hs-global-font] input[type="radio"]');
+
+          if (!globalFontSwitchers.length) return;
+
+          let globalFont = localStorage.getItem("hs-clipboard-font") ?? defaultFont;
+          localStorage.setItem("hs-clipboard-font", globalFont);
+          let predefinedFont = null;
+
+          globalFontSwitchers.forEach((el) => {
+            if (el.value === globalFont) predefinedFont = el;
+
+            el.addEventListener('change', (evt) => {
+              const html = document.querySelector('html');
+              const value = evt.target.value;
+
+              localStorage.setItem('hs-clipboard-font', value);
+              html.setAttribute('data-font', value);
+
+              window.dispatchEvent(new CustomEvent('on-hs-font-change', {
+                detail: {
+                  target: html,
+                  value: value,
+                },
+              }));
+
+              currentFont = value;
+            });
+          });
+
+          if (!predefinedFont) {
+            predefinedFont = Array.from(globalFontSwitchers).find((el) => {
+              console.log(el.value, globalFont);
+              return el.value === globalFont;
+            });
+            predefinedFont.checked = true;
+          } else {
+            predefinedFont.checked = true;
+          }
+
+          currentFont = predefinedFont.value;
+        })();
+      });
+    })();
+  </script>
+
+  <!-- Apexcharts -->
+  <script src="public/vendor/lodash/lodash.min.js"></script>
+  <script src="public/vendor/apexcharts/dist/apexcharts.min.js"></script>
+
+  <script src="public/js/culori.umd.min.js"></script>
+
+  <script>
+    const { parse, formatHex, clampChroma } = culori;
+  
+    function oklchStringToHex(oklchStr) {
+      const color = parse(oklchStr);
+      const safe = clampChroma(color, "oklch");
+  
+      return formatHex(safe);
+    }
+  
+    function varToColor(
+    	name,
+    	forceHex = false,
+    	scope = document.documentElement,
+    ) {
+    	if (name.startsWith('#') || name.startsWith('rgba')) return name;
+    
+    	const raw = getComputedStyle(scope).getPropertyValue(name).trim();
+    
+    	return oklchStringToHex(raw);
+    }
+  </script>
+
+  <!--<script>
+    function varToColor(
+      name,
+      forceHex = false,
+      scope = document.documentElement,
+    ) {
+      if (name.startsWith("#") || name.startsWith("rgba")) return name;
+
+      const raw = getComputedStyle(scope).getPropertyValue(name).trim();
+
+      if (!raw) return null;
+
+      if (raw.startsWith("oklch") || forceHex) return raw;
+
+      const probe = document.createElement("div");
+      probe.style.position = "fixed";
+      probe.style.left = "-9999px";
+      probe.style.backgroundColor = raw.replace(/\s*!important\s*$/i, "");
+
+      document.body.appendChild(probe);
+
+      const computed = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+
+      if (!computed) return null;
+      if (computed.startsWith("rgba(")) return computed;
+      if (computed.startsWith("rgb(")) return `rgba(${computed.slice(4, -1)}, 1)`;
+
+      window.addEventListener("on-hs-color-theme-change", () => {
+        return varToColor(name, forceHex, scope);
+      });
+
+      window.addEventListener("on-hs-brand-change", () => {
+        return varToColor(name, forceHex, scope);
+      });
+
+      return null;
+    }
+  </script>-->
+  <script>
+    function buildTooltip(props, options) {
+    	const {
+    		title,
+    		mode,
+    		valuePrefix = '$',
+    		isValueDivided = true,
+    		valuePostfix = '',
+    		hasTextLabel = false,
+    		invertGroup = false,
+    		labelDivider = '',
+    		wrapperClasses = 'qt5wp wgwtz horag mak94 iwwqw gc1dd edpyz bm0ff dark:bg-neutral-800 dark:border-neutral-700',
+    		wrapperExtClasses = '',
+    		seriesClasses = 'm859b',
+    		seriesExtClasses = '',
+    		titleClasses = 'ctc9x jo3dl lblhq tz68x gc1dd mpja4 dark:!bg-neutral-800 dark:!border-neutral-700 dark:text-neutral-200',
+    		titleExtClasses = '',
+    		markerClasses = 'cp663 fv910 dshzm',
+    		markerExtClasses = 'utu9z',
+    		valueClasses = 'e9lun u7odx !ms-auto dark:text-neutral-400',
+    		valueExtClasses = '',
+    		labelClasses = 'u7odx dark:text-neutral-400',
+    		labelExtClasses = '',
+    		thousandsShortName = 'k',
+    	} = options;
+    	const { dataPointIndex } = props;
+    	// const { colors } = props.ctx.opts;
+    	const { colors } = props.w.globals;
+    	const series = props.ctx.opts.series;
+    	let seriesGroups = '';
+  
+    	series.forEach((_, i) => {
+    		const val =
+    			props.series[i][dataPointIndex] ||
+    			(typeof series[i].data[dataPointIndex] !== 'object'
+    				? series[i].data[dataPointIndex]
+    				: props.series[i][dataPointIndex]);
+    		const label = series[i].name;
+    		const groupData = invertGroup
+    			? {
+    					left: `${hasTextLabel ? label : ''}${labelDivider}`,
+  
+    					right: `${valuePrefix}${
+    						val >= 1000 && isValueDivided
+    							? `${val / 1000}${thousandsShortName}`
+    							: val
+    					}${valuePostfix}`,
+    				}
+    			: {
+    					left: `${valuePrefix}${
+    						val >= 1000 && isValueDivided
+    							? `${val / 1000}${thousandsShortName}`
+    							: val
+    					}${valuePostfix}`,
+    					right: `${hasTextLabel ? label : ''}${labelDivider}`,
+    				};
+    		const labelMarkup = `<span class="apexcharts-tooltip-text-y-label ${labelClasses} ${labelExtClasses}">${groupData.left}</span>`;
+  
+    		seriesGroups += `<div class="apexcharts-tooltip-series-group !flex ${
+    			hasTextLabel ? 'i2c6n' : ''
+    		} order-${i + 1} ${seriesClasses} ${seriesExtClasses}">
+          <span class="flex items-center">
+            <span class="apexcharts-tooltip-marker ${markerClasses} ${markerExtClasses}" style="background: ${
+    					colors[i]
+    				}"></span>
+            <div class="apexcharts-tooltip-text">
+              <div class="apexcharts-tooltip-y-group fyhbd">
+                <span class="apexcharts-tooltip-text-y-value ${valueClasses} ${valueExtClasses}">${groupData.right}</span>
+              </div>
+            </div>
+          </span>
+          ${labelMarkup}
+        </div>`;
+    	});
+  
+    	return `<div class="${
+    		mode === 'dark' ? 'dark ' : ''
+    	}${wrapperClasses} ${wrapperExtClasses}">
+        <div class="apexcharts-tooltip-title ${titleClasses} ${titleExtClasses}">${title}</div>
+        ${seriesGroups}
+      </div>`;
+    }
+  
+    function buildHeatmapTooltip(
+    	props,
+    	options,
+    ) {
+    	const {
+    		mode,
+    		valuePrefix = '$',
+    		valuePostfix = '',
+    		divider = '',
+    		wrapperClasses = 'qt5wp wgwtz horag mak94 iwwqw gc1dd edpyz bm0ff dark:bg-neutral-800 dark:border-neutral-700',
+    		wrapperExtClasses = '',
+    		markerClasses = 'cp663 fv910 dshzm',
+    		markerStyles = '',
+    		markerExtClasses = 'utu9z',
+    		valueClasses = 'e9lun u7odx !ms-auto dark:text-neutral-400',
+    		valueExtClasses = '',
+    	} = options;
+    	const { dataPointIndex, seriesIndex, series } = props;
+    	const { name } = props.ctx.opts.series[seriesIndex];
+    	const val = `${valuePrefix}${
+    		series[seriesIndex][dataPointIndex]
+    	}${valuePostfix}`;
+  
+    	return `<div class="${
+    		mode === 'dark' ? 'dark ' : ''
+    	}${wrapperClasses} ${wrapperExtClasses}">
+        <div class="apexcharts-tooltip-series-group !flex">
+    			<span class="apexcharts-tooltip-marker ${markerClasses} ${markerExtClasses}" style="${markerStyles}"></span>
+          <span class="flex items-center">
+            <div class="apexcharts-tooltip-text">
+              <div class="apexcharts-tooltip-y-group fyhbd">
+                <span class="apexcharts-tooltip-text-y-value ${valueClasses} ${valueExtClasses}">${name}${divider}</span>
+              </div>
+            </div>
+          </span>
+    			<span class="apexcharts-tooltip-text-y-value ${valueClasses} ${valueExtClasses}">${val}</span>
+        </div>
+      </div>`;
+    }
+  
+    function buildTooltipCompareTwo(
+    	props,
+    	options,
+    ) {
+    	const {
+    		title,
+    		mode,
+    		valuePrefix = '$',
+    		isValueDivided = true,
+    		valuePostfix = '',
+    		hasCategory = true,
+    		hasTextLabel = false,
+    		labelDivider = '',
+    		wrapperClasses = 'qt5wp wgwtz horag mak94 iwwqw gc1dd edpyz bm0ff dark:bg-neutral-800 dark:border-neutral-700',
+    		wrapperExtClasses = '',
+    		seriesClasses = 'i2c6n w-full m859b',
+    		seriesExtClasses = '',
+    		titleClasses = 'flex g86xu ctc9x jo3dl lblhq tz68x gc1dd mpja4 dark:!bg-neutral-800 dark:!border-neutral-700 dark:text-neutral-200',
+    		titleExtClasses = '',
+    		markerClasses = 'cp663 fv910 dshzm',
+    		markerExtClasses = 'utu9z',
+    		valueClasses = 'e9lun u7odx !ms-auto dark:text-neutral-400',
+    		valueExtClasses = '',
+    		labelClasses = 'u7odx dark:text-neutral-400 s5kuw',
+    		labelExtClasses = '',
+    		thousandsShortName = 'k',
+    	} = options;
+    	const { dataPointIndex } = props;
+    	const { categories } = props.ctx.opts.xaxis;
+    	// const { colors } = props.ctx.opts;
+    	const { colors } = props.w.globals;
+    	const series = props.ctx.opts.series;
+  
+    	let seriesGroups = '';
+    	const s0 = series[0].data[dataPointIndex];
+    	const s1 = series[1].data[dataPointIndex];
+    	const category = categories[dataPointIndex].split(' ');
+    	const newCategory = hasCategory
+    		? `${category[0]}${category[1] ? ' ' : ''}${
+    				category[1] ? category[1].slice(0, 3) : ''
+    			}`
+    		: '';
+    	// const isGrowing = s0 > s1;
+    	// const isDifferenceIsNull = s0 / s1 === 1;
+    	// const difference = isDifferenceIsNull ? 0 : (s0 / s1) * 100;
+    	// TODO: test this before deleting the code above
+    	const isPrevZero = s1 === 0;
+    	const difference = isPrevZero ? 0 : ((s0 - s1) / Math.abs(s1)) * 100;
+    	const isDifferenceIsNull = difference === 0;
+    	const isGrowing = difference > 0;
+    	const icon = isGrowing
+    		? `<svg class="inline-block x215h use73" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`
+    		: `<svg class="inline-block x215h use73" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7" /><polyline points="16 17 22 17 22 11" /></svg>`;
+  
+    	series.forEach((_, i) => {
+    		const val =
+    			props.series[i][dataPointIndex] ||
+    			(typeof series[i].data[dataPointIndex] !== 'object'
+    				? series[i].data[dataPointIndex]
+    				: props.series[i][dataPointIndex]);
+    		const label = series[i].name;
+    		const altValue = series[i].altValue || null;
+    		const labelMarkup = `<span class="apexcharts-tooltip-text-y-label ${labelClasses} ${labelExtClasses}">${newCategory} ${
+    			label || ''
+    		}</span>`;
+    		const valueMarkup =
+    			altValue ||
+    			`<span class="apexcharts-tooltip-text-y-value ${valueClasses} ${valueExtClasses}">${valuePrefix}${
+    				val >= 1000 && isValueDivided
+    					? `${val / 1000}${thousandsShortName}`
+    					: val
+    			}${valuePostfix}${labelDivider}</span>`;
+  
+    		seriesGroups += `<div class="apexcharts-tooltip-series-group ${seriesClasses} !flex order-${
+    			i + 1
+    		} ${seriesExtClasses}">
+          <span class="flex items-center">
+            <span class="apexcharts-tooltip-marker ${markerClasses} ${markerExtClasses}" style="background: ${
+    					colors[i]
+    				}"></span>
+            <div class="apexcharts-tooltip-text">
+              <div class="apexcharts-tooltip-y-group fyhbd">
+                ${valueMarkup}
+              </div>
+            </div>
+          </span>
+          ${hasTextLabel ? labelMarkup : ''}
+        </div>`;
+    	});
+  
+    	return `<div class="${
+    		mode === 'dark' ? 'dark ' : ''
+    	}${wrapperClasses} ${wrapperExtClasses}">
+        <div class="apexcharts-tooltip-title ${titleClasses} ${titleExtClasses}">
+          <span>${title}</span>
+          <span class="flex items-center jdzig ${
+    				!isDifferenceIsNull
+    					? isGrowing
+    						? 'h67d2'
+    						: 'kyoku'
+    					: ''
+    			} s5kuw">
+            ${!isDifferenceIsNull ? icon : ''}
+            <span class="inline-block yymkp">
+              ${difference.toFixed(1)}%
+            </span>
+          </span>
+        </div>
+        ${seriesGroups}
+      </div>`;
+    }
+  
+    function buildTooltipCompareTwoAlt(
+    	props,
+    	options,
+    ) {
+    	const {
+    		title,
+    		mode,
+    		valuePrefix = '$',
+    		isValueDivided = true,
+    		valuePostfix = '',
+    		hasCategory = true,
+    		hasTextLabel = false,
+    		labelDivider = '',
+    		wrapperClasses = 'qt5wp wgwtz horag mak94 iwwqw gc1dd edpyz bm0ff dark:bg-neutral-800 dark:border-neutral-700',
+    		wrapperExtClasses = '',
+    		seriesClasses = 'i2c6n w-full m859b',
+    		seriesExtClasses = '',
+    		titleClasses = 'flex g86xu ctc9x jo3dl lblhq tz68x gc1dd mpja4 dark:!bg-neutral-800 dark:!border-neutral-700 dark:text-neutral-200',
+    		titleExtClasses = '',
+    		markerClasses = 'cp663 fv910 dshzm',
+    		markerExtClasses = 'utu9z',
+    		valueClasses = 'e9lun u7odx !ms-auto dark:text-neutral-400',
+    		valueExtClasses = '',
+    		labelClasses = 'u7odx dark:text-neutral-400 s5kuw',
+    		labelExtClasses = '',
+    		thousandsShortName = 'k',
+    	} = options;
+    	const { dataPointIndex } = props;
+    	const { categories } = props.ctx.opts.xaxis;
+    	// const { colors } = props.ctx.opts;
+    	const { colors } = props.w.globals;
+    	const series = props.ctx.opts.series;
+  
+    	let seriesGroups = '';
+    	const s0 = series[0].data[dataPointIndex];
+    	const s1 = series[1].data[dataPointIndex];
+    	const category = categories[dataPointIndex].split(' ');
+    	const newCategory = hasCategory
+    		? `${category[0]}${category[1] ? ' ' : ''}${
+    				category[1] ? category[1].slice(0, 3) : ''
+    			}`
+    		: '';
+    	// const isGrowing = s0 > s1;
+    	// const isDifferenceIsNull = s0 / s1 === 1;
+    	// const difference = isDifferenceIsNull ? 0 : (s0 / s1) * 100;
+    	// TODO: test this before deleting the code above
+    	const isPrevZero = s1 === 0;
+    	const difference = isPrevZero ? 0 : ((s0 - s1) / Math.abs(s1)) * 100;
+    	const isDifferenceIsNull = difference === 0;
+    	const isGrowing = difference > 0;
+    	const icon = isGrowing
+    		? `<svg class="inline-block x215h use73" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`
+    		: `<svg class="inline-block x215h use73" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7" /><polyline points="16 17 22 17 22 11" /></svg>`;
+  
+    	series.forEach((_, i) => {
+    		const val =
+    			props.series[i][dataPointIndex] ||
+    			(typeof series[i].data[dataPointIndex] !== 'object'
+    				? series[i].data[dataPointIndex]
+    				: props.series[i][dataPointIndex]);
+    		const label = series[i].name;
+    		const labelMarkup = `<span class="apexcharts-tooltip-text-y-label ${labelClasses} ${labelExtClasses}">${valuePrefix}${
+    			val >= 1000 && isValueDivided ? `${val / 1000}${thousandsShortName}` : val
+    		}${valuePostfix}</span>`;
+  
+    		seriesGroups += `<div class="apexcharts-tooltip-series-group !flex ${seriesClasses} order-${
+    			i + 1
+    		} ${seriesExtClasses}">
+          <span class="flex items-center">
+            <span class="apexcharts-tooltip-marker ${markerClasses} ${markerExtClasses}" style="background: ${
+    					colors[i]
+    				}"></span>
+            <div class="apexcharts-tooltip-text m859b">
+              <div class="apexcharts-tooltip-y-group fyhbd">
+                <span class="apexcharts-tooltip-text-y-value ${valueClasses} ${valueExtClasses}">${newCategory} ${
+    							label || ''
+    						}${labelDivider}</span>
+              </div>
+            </div>
+          </span>
+          ${hasTextLabel ? labelMarkup : ''}
+        </div>`;
+    	});
+  
+    	return `<div class="${
+    		mode === 'dark' ? 'dark ' : ''
+    	}${wrapperClasses} ${wrapperExtClasses}">
+        <div class="apexcharts-tooltip-title ${titleClasses} ${titleExtClasses}">
+          <span>${title}</span>
+          <span class="flex items-center jdzig ${
+    				!isDifferenceIsNull
+    					? isGrowing
+    						? 'h67d2'
+    						: 'kyoku'
+    					: ''
+    			} s5kuw">
+            ${!isDifferenceIsNull ? icon : ''}
+            <span class="inline-block yymkp">
+              ${difference.toFixed(1)}%
+            </span>
+          </span>
+        </div>
+        ${seriesGroups}
+      </div>`;
+    }
+  
+    function buildTooltipForDonut(
+    	{ series, seriesIndex, w },
+    	textColor,
+    ) {
+    	const { globals } = w;
+    	const { colors } = globals;
+  
+    	return `<div class="apexcharts-tooltip-series-group" style="background-color: ${
+    		colors[seriesIndex]
+    	}; display: block;">
+        <div class="apexcharts-tooltip-text" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;">
+          <div class="apexcharts-tooltip-y-group" style="color: ${
+    				textColor[seriesIndex]
+    			}">
+            <span class="apexcharts-tooltip-text-y-label">${
+    					globals.labels[seriesIndex]
+    				}: </span>
+            <span class="apexcharts-tooltip-text-y-value">${
+    					series[seriesIndex]
+    				}</span>
+          <div class="apexcharts-tooltip-y-group" style="color: ${
+    				textColor[seriesIndex]
+    			}">
+            <span class="apexcharts-tooltip-text-y-label">${
+    					globals.labels[seriesIndex]
+    				}: </span>
+            <span class="apexcharts-tooltip-text-y-value">${
+    					series[seriesIndex]
+    				}</span>
+          </div>
+        </div>
+      </div>`;
+    }
+  
+    function buildChart(
+    	id,
+    	shared,
+    	light,
+    	dark,
+    ) {
+    	const $chart = document.querySelector(id);
+    	let chart = null;
+  
+    	if (!$chart) return false;
+  
+    	const tabpanel = $chart.closest('[role="tabpanel"]');
+    	let modeFromBodyClass = null;
+  
+    	Array.from(document.querySelector('html').classList).forEach((cl) => {
+    		if (['dark', 'light', 'default'].includes(cl)) modeFromBodyClass = cl;
+    	});
+  
+    	const optionsFn = (
+    		mode = modeFromBodyClass || localStorage.getItem('hs_theme'),
+    	) => {
+    		if (
+    			mode === 'dark' ||
+    			(mode === 'auto' &&
+    				window.matchMedia('(prefers-color-scheme: dark)').matches)
+    		) {
+    			return window._.merge(
+    				shared('dark'),
+    				typeof dark === 'function' ? dark() : dark,
+    			);
+    		} else {
+    			return window._.merge(
+    				shared('light'),
+    				typeof light === 'function' ? light() : light,
+    			);
+    		}
+    	};
+  
+    	if ($chart) {
+    		let isInitialLoad = true;
+    		chart = new ApexCharts($chart, optionsFn());
+    		chart.render();
+  
+    		setTimeout(() => {
+    			isInitialLoad = false;
+    		}, 100);
+  
+    		let hasInitProgressApplied = false;
+  
+    		const handleThemeChange = (evt) => {
+    			if (isInitialLoad) return;
+  
+    			chart.updateOptions(optionsFn(evt.detail));
+    		};
+    		const applyOptionsChange = (detail) => {
+    			let modeFromBodyClass;
+    			const target = detail?.target ?? document.querySelector('html');
+  
+    			Array.from(target.classList).forEach((cl) => {
+    				if (['dark', 'light', 'default'].includes(cl)) modeFromBodyClass = cl;
+    			});
+  
+    			handleThemeChange({
+    				detail: modeFromBodyClass || localStorage.getItem('hs_theme'),
+    			});
+    		};
+    		const handleOptionsChange = (evt) => {
+    			const detail = evt.detail;
+    			if (detail && detail.isClipboardInit) return;
+    			applyOptionsChange(detail);
+    		};
+    		const handleClipboardInitProgress = (evt) => {
+    			if (hasInitProgressApplied) return;
+  
+    			const detail = evt.detail;
+    			const target = detail?.target;
+  
+    			if (!target || !$chart || !target.contains($chart)) return;
+  
+    			hasInitProgressApplied = true;
+  
+    			if (isInitialLoad) {
+    				setTimeout(() => applyOptionsChange(detail), 120);
+    			} else {
+    				applyOptionsChange(detail);
+    			}
+    		};
+  
+    		window.addEventListener('on-hs-appearance-change', handleThemeChange);
+    		window.addEventListener(
+    			'on-hs-color-theme-change',
+    			(evt) => {
+    				setTimeout(() => handleOptionsChange(evt), 50);
+    			},
+    		);
+    		window.addEventListener('on-hs-font-change', (evt) => {
+    			setTimeout(() => handleOptionsChange(evt), 50);
+    		});
+    		window.addEventListener('on-hs-brand-change', (evt) => {
+    			setTimeout(() => handleOptionsChange(evt), 50);
+    		});
+    		window.addEventListener(
+    			'on-hs-clipboard-init-progress',
+    			handleClipboardInitProgress,
+    		);
+  
+    		if (tabpanel) {
+    			tabpanel.addEventListener('on-hs-appearance-change', handleThemeChange);
+    		}
+    	}
+  
+    	return chart;
+    }
+  
+    function fullBarHoverEffect(
+    	chartCtx,
+    	{ shadowClasses = 'bbqgk' } = {},
+    ) {
+    	const tex4h = chartCtx.el.querySelector<HTMLElement>('.apexcharts-grid');
+    	const svg = chartCtx.el.querySelector('svg');
+    	if (!grid || !svg) return;
+  
+    	const categories = chartCtx.w.config.xaxis?.categories || [];
+    	if (categories.length === 0) return;
+  
+    	let shadowRect = null;
+    	let isVisible = false;
+    	let isRemoving = false;
+  
+    	function cleanup() {
+    		shadowRect?.remove();
+    		shadowRect = null;
+    		isVisible = false;
+    		isRemoving = false;
+    	}
+  
+    	function showForIndex(index) {
+    		const seriesGroup = chartCtx.el.querySelector('.apexcharts-bar-series');
+    		if (!seriesGroup) return;
+  
+    		const bars = seriesGroup.querySelectorAll<SVGPathElement>('path');
+    		const bar = bars[index];
+    		if (!bar) return;
+  
+    		const bbox = bar.getBBox();
+    		const x = bbox.x;
+    		const y = bbox.y;
+    		const width = bbox.width;
+    		if (y <= 0) return;
+  
+    		if (!shadowRect) {
+    			shadowRect = document.createElementNS(
+    				'http://www.w3.org/2000/svg',
+    				'rect',
+    			);
+    			shadowRect.setAttribute('y', '0');
+    			shadowRect.setAttribute('class', shadowClasses);
+    			bar.parentNode?.insertBefore(shadowRect, bar);
+    		}
+  
+    		shadowRect.setAttribute('x', x.toString());
+    		shadowRect.setAttribute('width', width.toString());
+    		shadowRect.setAttribute('height', y.toString());
+  
+    		requestAnimationFrame(() => {
+    			shadowRect?.classList.add('tmbf2');
+    		});
+  
+    		isVisible = true;
+    		isRemoving = false;
+    	}
+  
+    	function hide() {
+    		if (!shadowRect || !isVisible || isRemoving) return;
+    		isRemoving = true;
+    		shadowRect.classList.remove('tmbf2');
+    		cleanup();
+    	}
+  
+    	svg.addEventListener('mousemove', (e) => {
+    		const gridRect = grid.getBoundingClientRect();
+    		if (
+    			e.clientX < gridRect.left ||
+    			e.clientX > gridRect.right ||
+    			e.clientY < gridRect.top ||
+    			e.clientY > gridRect.bottom
+    		) {
+    			hide();
+    			return;
+    		}
+  
+    		const relativeX = e.clientX - gridRect.left;
+    		const ratio = relativeX / gridRect.width;
+    		const index = Math.floor(ratio * categories.length);
+  
+    		if (index < 0 || index >= categories.length) {
+    			hide();
+    			return;
+    		}
+  
+    		showForIndex(index);
+    	});
+  
+    	svg.addEventListener('mouseleave', hide);
+    }
+  
+    function cssVarToValue(name, context = document.documentElement) {
+      const value = getComputedStyle(context).getPropertyValue(name);
+  	
+      if (!value) return null;
+  	
+    	return value.trim();
+    }
+  </script>
+
+  <script>
+    window.addEventListener("message", (event) => {
+    const data = event.data || {};
+
+    if (!data.type) return false;
+    if (data.type === "hs:color-theme-change") {
+      window.dispatchEvent(new CustomEvent("on-hs-color-theme-change", {
+        detail: {
+          target: document.documentElement,
+          value: data.value
+        }
+      }));
+    }
+  });
+  </script>
+
+  <!-- JS INITIALIZATIONS -->
+  <script>
+    window.addEventListener('load', () => {
+      // Apex Orders Bar Chart
+      (function () {
+        buildChart('#hs-orders-bar-chart', (mode) => ({
+          chart: {
+            type: 'bar',
+            height: 250,
+            toolbar: {
+              show: false
+            },
+            zoom: {
+              enabled: false
+            }
+          },
+          series: [
+            {
+              name: 'In-store',
+              data: [200, 300, 290, 350, 150, 350, 300, 100, 125, 220, 200, 300]
+            }, {
+              name: 'Online',
+              data: [150, 230, 382, 204, 169, 290, 300, 100, 300, 225, 120, 150]
+            }
+          ],
+          plotOptions: {
+            bar: {
+              horizontal: false,
+              columnWidth: '14px',
+              borderRadius: 0,
+            }
+          },
+          legend: {
+            show: false
+          },
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            show: true,
+            width: 2,
+            colors: ['transparent']
+          },
+          xaxis: {
+            categories: [
+              'January',
+              'February',
+              'March',
+              'April',
+              'May',
+              'June',
+              'July',
+              'August',
+              'September',
+              'October',
+              'November',
+              'December'
+            ],
+            axisBorder: {
+              show: false
+            },
+            axisTicks: {
+              show: false
+            },
+            crosshairs: {
+              show: false
+            },
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+                fontSize: '13px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              offsetX: -2,
+              formatter: (title) => title.slice(0, 3)
+            }
+          },
+          yaxis: {
+            labels: {
+              align: 'left',
+              minWidth: 0,
+              maxWidth: 140,
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+                fontSize: '13px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+            }
+          },
+          tooltip: {
+            custom: function (props) {
+              const { categories } = props.ctx.opts.xaxis;
+              const { dataPointIndex } = props;
+
+              return buildTooltip(props, {
+                title: categories[dataPointIndex],
+                mode,
+                hasCategory: false,
+                hasTextLabel: true,
+                wrapperExtClasses: 'w72hl',
+                isValueDivided: false,
+                valuePrefix: '',
+                labelDivider: ':',
+                labelExtClasses: 's5kuw'
+              });
+            }
+          },
+          states: {
+            hover: {
+              filter: {
+                type: 'darken',
+                value: 0.9
+              }
+            }
+          },
+          responsive: [{
+            breakpoint: 568,
+            options: {
+              chart: {
+                height: 300
+              },
+              plotOptions: {
+                bar: {
+                  columnWidth: '14px'
+                }
+              },
+              stroke: {
+                width: 10
+              },
+              responsive: [{
+                breakpoint: 568,
+                options: {
+                  chart: {
+                    height: 300
+                  },
+                  plotOptions: {
+                    bar: {
+                      columnWidth: '14px'
+                    }
+                  },
+                  stroke: {
+                    width: 10
+                  },
+                  labels: {
+                    style: {
+                      colors: varToColor('--chart-colors-labels'),
+                      fontSize: '11px',
+                      fontFamily: cssVarToValue('--font-sans'),
+                      fontWeight: 400
+                    },
+                    offsetX: -2,
+                    formatter: (title) => title.slice(0, 3)
+                  },
+                  yaxis: {
+                    labels: {
+                      align: 'left',
+                      minWidth: 0,
+                      maxWidth: 140,
+                      style: {
+                        colors: varToColor('--chart-colors-yaxis-labels'),
+                        fontSize: '11px',
+                        fontFamily: cssVarToValue('--font-sans'),
+                        fontWeight: 400
+                      },
+                      formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+                    }
+                  },
+                },
+              }]
+            },
+          }]
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary'), varToColor('--chart-colors-chart-10')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+              }
+            }
+          }
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary-inverse'), varToColor('--chart-colors-chart-10-inverse')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border-inverse')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels-inverse'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels-inverse'),
+              }
+            }
+          }
+        }));
+      })();
+    });
+  </script>
+
+  <script>
+    window.addEventListener('load', () => {
+      // Apex Total Sales Chart
+      (function () {
+        buildChart('#hs-total-sales-line-chart', (mode) => ({
+          chart: {
+            height: 250,
+            type: 'line',
+            toolbar: {
+              show: false
+            },
+            zoom: {
+              enabled: false
+            }
+          },
+          series: [
+            {
+              name: 'This month',
+              data: [200, 200, 240, 350, 200, 350, 200, 250, 285, 220]
+            },
+            {
+              name: 'Last month',
+              data: [150, 230, 382, 204, 269, 290, 200, 250, 200, 225]
+            }
+          ],
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            curve: 'smooth',
+            width: [3, 3,],
+            dashArray: [0, 0]
+          },
+          grid: {
+            strokeDashArray: 0,
+            padding: {
+              top: 0,
+              right: 0
+            }
+          },
+          title: {
+            show: false
+          },
+          legend: {
+            show: false
+          },
+          xaxis: {
+            type: 'category',
+            categories: [
+              '1st',
+              '3rd',
+              '6th',
+              '9th',
+              '12th',
+              '15th',
+              '18th',
+              '21st',
+              '24th',
+              '27th'
+            ],
+            axisBorder: {
+              show: false
+            },
+            axisTicks: {
+              show: false,
+              height: 0
+            },
+            labels: {
+              show: false,
+              maxHeight: 0
+            },
+            tooltip: {
+              enabled: false
+            }
+          },
+          yaxis: {
+            min: 0,
+            max: 500,
+            tickAmount: 4,
+            labels: {
+              align: 'left',
+              minWidth: 0,
+              maxWidth: 140,
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+                fontSize: '12px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+            }
+          },
+          tooltip: {
+            custom: function (props) {
+              return buildTooltipCompareTwoAlt(props, {
+                title: 'Accretion',
+                mode,
+                hasTextLabel: true,
+                wrapperExtClasses: 'm2m93',
+                valuePrefix: '',
+                labelDivider: ':',
+                labelExtClasses: 's5kuw'
+              });
+            }
+          },
+          responsive: [{
+            breakpoint: 568,
+            options: {
+              chart: {
+                height: 150
+              },
+              labels: {
+                style: {
+                  colors: varToColor('--chart-colors-labels'),
+                  fontSize: '11px',
+                  fontFamily: cssVarToValue('--font-sans'),
+                  fontWeight: 400
+                },
+                offsetX: -2,
+                formatter: (title) => title.slice(0, 3)
+              },
+              yaxis: {
+                labels: {
+                  align: 'left',
+                  minWidth: 0,
+                  maxWidth: 140,
+                  style: {
+                    colors: varToColor('--chart-colors-yaxis-labels'),
+                    fontSize: '11px',
+                    fontFamily: cssVarToValue('--font-sans'),
+                    fontWeight: 400
+                  },
+                  formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+                }
+              },
+            },
+          }]
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary'), varToColor('--chart-colors-chart-9')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+              }
+            }
+          }
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary-inverse'), varToColor('--chart-colors-chart-9-inverse')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border-inverse')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels-inverse'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels-inverse'),
+              }
+            }
+          }
+        }));
+      })();
+    });
+  </script>
+
+  <script>
+    window.addEventListener('load', () => {
+      // Apex Total Visitors Chart
+      (function () {
+        buildChart('#hs-total-visitors-line-chart', (mode) => ({
+          chart: {
+            height: 250,
+            type: 'line',
+            toolbar: {
+              show: false
+            },
+            zoom: {
+              enabled: false
+            }
+          },
+          series: [
+            {
+              name: 'This month',
+              data: [20, 20, 24, 15, 30, 35, 20, 28, 18, 16]
+            },
+            {
+              name: 'Last month',
+              data: [15, 23, 18, 20, 36, 29, 20, 22, 20, 22]
+            }
+          ],
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            curve: 'smooth',
+            width: [3, 3,],
+            dashArray: [0, 0]
+          },
+          grid: {
+            strokeDashArray: 0,
+            padding: {
+              top: 0,
+              right: 0
+            }
+          },
+          title: {
+            show: false
+          },
+          legend: {
+            show: false
+          },
+          xaxis: {
+            type: 'category',
+            categories: [
+              '1st',
+              '3rd',
+              '6th',
+              '9th',
+              '12th',
+              '15th',
+              '18th',
+              '21st',
+              '24th',
+              '27th'
+            ],
+            axisBorder: {
+              show: false
+            },
+            axisTicks: {
+              show: false,
+              height: 0
+            },
+            labels: {
+              show: false,
+              maxHeight: 0
+            },
+            tooltip: {
+              enabled: false
+            }
+          },
+          yaxis: {
+            min: 0,
+            max: 50,
+            tickAmount: 4,
+            labels: {
+              align: 'left',
+              minWidth: 0,
+              maxWidth: 140,
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+                fontSize: '12px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+            }
+          },
+          tooltip: {
+            custom: function (props) {
+              return buildTooltipCompareTwoAlt(props, {
+                title: 'Accretion',
+                mode,
+                hasTextLabel: true,
+                wrapperExtClasses: 'm2m93',
+                valuePrefix: '',
+                labelDivider: ':',
+                labelExtClasses: 's5kuw'
+              });
+            }
+          },
+          responsive: [{
+            breakpoint: 568,
+            options: {
+              chart: {
+                height: 150
+              },
+              labels: {
+                style: {
+                  colors: varToColor('--chart-colors-labels'),
+                  fontSize: '11px',
+                  fontFamily: cssVarToValue('--font-sans'),
+                  fontWeight: 400
+                },
+                offsetX: -2,
+                formatter: (title) => title.slice(0, 3)
+              },
+              yaxis: {
+                labels: {
+                  align: 'left',
+                  minWidth: 0,
+                  maxWidth: 140,
+                  style: {
+                    colors: varToColor('--chart-colors-yaxis-labels'),
+                    fontSize: '11px',
+                    fontFamily: cssVarToValue('--font-sans'),
+                    fontWeight: 400
+                  },
+                  formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+                }
+              },
+            },
+          }]
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary'), varToColor('--chart-colors-chart-9')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+              }
+            }
+          }
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary-inverse'), varToColor('--chart-colors-chart-9-inverse')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border-inverse')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels-inverse'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels-inverse'),
+              }
+            }
+          }
+        }));
+      })();
+    });
+  </script>
+
+  <script>
+    window.addEventListener('load', () => {
+      // Apex Total Orders Chart
+      (function () {
+        buildChart('#hs-total-orders-line-chart', (mode) => ({
+          chart: {
+            height: 250,
+            type: 'line',
+            toolbar: {
+              show: false
+            },
+            zoom: {
+              enabled: false
+            }
+          },
+          series: [
+            {
+              name: 'This month',
+              data: [15, 26, 29, 20, 23, 38, 20, 30, 20, 22]
+            },
+            {
+              name: 'Last month',
+              data: [20, 20, 15, 18, 20, 24, 35, 20, 35, 22]
+            }
+          ],
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            curve: 'smooth',
+            width: [3, 3,],
+            dashArray: [0, 0]
+          },
+          grid: {
+            strokeDashArray: 0,
+            padding: {
+              top: 0,
+              right: 0
+            }
+          },
+          title: {
+            show: false
+          },
+          legend: {
+            show: false
+          },
+          xaxis: {
+            type: 'category',
+            categories: [
+              '1st',
+              '3rd',
+              '6th',
+              '9th',
+              '12th',
+              '15th',
+              '18th',
+              '21st',
+              '24th',
+              '27th'
+            ],
+            axisBorder: {
+              show: false
+            },
+            axisTicks: {
+              show: false,
+              height: 0
+            },
+            labels: {
+              show: false,
+              maxHeight: 0
+            },
+            tooltip: {
+              enabled: false
+            }
+          },
+          yaxis: {
+            min: 0,
+            max: 50,
+            tickAmount: 4,
+            labels: {
+              align: 'left',
+              minWidth: 0,
+              maxWidth: 140,
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+                fontSize: '12px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+            }
+          },
+          tooltip: {
+            custom: function (props) {
+              return buildTooltipCompareTwoAlt(props, {
+                title: 'Accretion',
+                mode,
+                hasTextLabel: true,
+                wrapperExtClasses: 'm2m93',
+                valuePrefix: '',
+                labelDivider: ':',
+                labelExtClasses: 's5kuw'
+              });
+            }
+          },
+          responsive: [{
+            breakpoint: 568,
+            options: {
+              chart: {
+                height: 150
+              },
+              labels: {
+                style: {
+                  colors: varToColor('--chart-colors-labels'),
+                  fontSize: '11px',
+                  fontFamily: cssVarToValue('--font-sans'),
+                  fontWeight: 400
+                },
+                offsetX: -2,
+                formatter: (title) => title.slice(0, 3)
+              },
+              yaxis: {
+                labels: {
+                  align: 'left',
+                  minWidth: 0,
+                  maxWidth: 140,
+                  style: {
+                    colors: varToColor('--chart-colors-yaxis-labels'),
+                    fontSize: '11px',
+                    fontFamily: cssVarToValue('--font-sans'),
+                    fontWeight: 400
+                  },
+                  formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+                }
+              },
+            },
+          }]
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary'), varToColor('--chart-colors-chart-9')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+              }
+            }
+          }
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary-inverse'), varToColor('--chart-colors-chart-9-inverse')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border-inverse')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels-inverse'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels-inverse'),
+              }
+            }
+          }
+        }));
+      })();
+    });
+  </script>
+
+  <script>
+    window.addEventListener('load', () => {
+      // Apex Total Refunded Chart
+      (function () {
+        buildChart('#hs-total-refunded-line-chart', (mode) => ({
+          chart: {
+            height: 250,
+            type: 'line',
+            toolbar: {
+              show: false
+            },
+            zoom: {
+              enabled: false
+            }
+          },
+          series: [
+            {
+              name: 'This month',
+              data: [0, 20, 22, 15, 20, 15, 20, 19, 14, 15]
+            },
+            {
+              name: 'Last month',
+              data: [15, 13, 18, 10, 16, 19, 15, 14, 10, 26]
+            }
+          ],
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            curve: 'smooth',
+            width: [3, 3,],
+            dashArray: [0, 0]
+          },
+          grid: {
+            strokeDashArray: 0,
+            padding: {
+              top: 0,
+              right: 0
+            }
+          },
+          title: {
+            show: false
+          },
+          legend: {
+            show: false
+          },
+          xaxis: {
+            type: 'category',
+            categories: [
+              '1st',
+              '3rd',
+              '6th',
+              '9th',
+              '12th',
+              '15th',
+              '18th',
+              '21st',
+              '24th',
+              '27th'
+            ],
+            axisBorder: {
+              show: false
+            },
+            axisTicks: {
+              show: false,
+              height: 0
+            },
+            labels: {
+              show: false,
+              maxHeight: 0
+            },
+            tooltip: {
+              enabled: false
+            }
+          },
+          yaxis: {
+            min: 0,
+            max: 50,
+            tickAmount: 4,
+            labels: {
+              align: 'left',
+              minWidth: 0,
+              maxWidth: 140,
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+                fontSize: '12px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+            }
+          },
+          tooltip: {
+            custom: function (props) {
+              return buildTooltipCompareTwoAlt(props, {
+                title: 'Accretion',
+                mode,
+                hasTextLabel: true,
+                wrapperExtClasses: 'm2m93',
+                valuePrefix: '',
+                labelDivider: ':',
+                labelExtClasses: 's5kuw'
+              });
+            }
+          },
+          responsive: [{
+            breakpoint: 568,
+            options: {
+              chart: {
+                height: 150
+              },
+              labels: {
+                style: {
+                  colors: varToColor('--chart-colors-labels'),
+                  fontSize: '11px',
+                  fontFamily: cssVarToValue('--font-sans'),
+                  fontWeight: 400
+                },
+                offsetX: -2,
+                formatter: (title) => title.slice(0, 3)
+              },
+              yaxis: {
+                labels: {
+                  align: 'left',
+                  minWidth: 0,
+                  maxWidth: 140,
+                  style: {
+                    colors: varToColor('--chart-colors-yaxis-labels'),
+                    fontSize: '11px',
+                    fontFamily: cssVarToValue('--font-sans'),
+                    fontWeight: 400
+                  },
+                  formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+                }
+              },
+            },
+          }]
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary'), varToColor('--chart-colors-chart-9')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border')
+          },
+          xaxis: {
+            labels: { 
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+              }
+            }
+          }
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary-inverse'), varToColor('--chart-colors-chart-9-inverse')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border-inverse')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels-inverse'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels-inverse'),
+              }
+            }
+          }
+        }));
+      })();
+    });
+  </script>
+
+  <!-- JS THIRD PARTY PLUGINS -->
+  <!-- Google Analytics. Global site b9v48 (gtag.js) -->
+  <script async src="public/js/js--q351c1aed83.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+  
+    gtag('js', new Date());
+    gtag('config', 'G-B73TDMXKF5');
+  </script>
+
+                <script>
+                    window.defaultVariables = {"baseUrl":"https:\/\/preline.co\/pro"};
+                </script> <script src="public/js/app.js"></script></body>
+</html>
+
+
+
+
+

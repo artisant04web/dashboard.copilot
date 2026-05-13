@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en" class="relative iidaq" data-theme="theme-default" data-brand="blue" data-font="sans">
+<head>
+  <!-- Required Meta Tags Always Come First -->
+  <meta charset="utf-8">
+  <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://preline.co/pro/templates.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Powerful e-commerce admin pages with product &amp; order lists, referrals and more.">
+
+  <meta name="twitter:site" content="@preline">
+  <meta name="twitter:creator" content="@preline">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="E-commerce | Preline Pro">
+  <meta name="twitter:description" content="Powerful e-commerce admin pages with product &amp; order lists, referrals and more.">
+  <meta name="twitter:image" content="https://preline.co/assets/img/og-image.png">
+
+  <meta property="og:url" content="https://preline.co/pro/templates.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Preline">
+  <meta property="og:title" content="E-commerce | Preline Pro">
+  <meta property="og:description" content="Powerful e-commerce admin pages with product &amp; order lists, referrals and more.">
+  <meta property="og:image" content="https://preline.co/assets/img/og-image.png">
+
+  <!-- Title -->
+  <title>E-commerce | Preline Pro</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="public/favicon.ico">
+
+  <!-- Font -->
+  <link href="public/vendor/fonts/css2--q8ab003930d.css" rel="stylesheet">
+
+  <!-- CSS HS -->
+  <link rel="stylesheet" href="public/css/obfuscated.min--q94ba4b280b.css">
+
+  <!-- Theme Check and Update -->
+  <script src="public/js/hs-unavailable-color-themes.js"></script>
+  <script>
+    function generateVariables(theme = "dashboard", brand = "blue") {
+      const styleId = "#hs-brand-variables";
+      let style = null;
+
+      if (!document.querySelector(styleId)) {
+        const head = document.querySelector("head");
+        style = document.createElement("style");
+        style.id = "hs-brand-variables";
+
+        head.append(style);
+      } else {
+        style = document.querySelector(styleId);
+      }
+
+      style.textContent = `
+        :root[data-theme="theme-${theme}"],
+        [data-theme="theme-${theme}"] {
+          --primary-50:       var(--color-${brand}-50);
+          --primary-100:      var(--color-${brand}-100);
+          --primary-200:      var(--color-${brand}-200);
+          --primary-300:      var(--color-${brand}-300);
+          --primary-400:      var(--color-${brand}-400);
+          --primary-500:      var(--color-${brand}-500);
+          --primary-600:      var(--color-${brand}-600);
+          --primary-700:      var(--color-${brand}-700);
+          --primary-800:      var(--color-${brand}-800);
+          --primary-900:      var(--color-${brand}-900);
+          --primary-950:      var(--color-${brand}-950);
+        }
+      `;
+    }
+
+    (function () {
+      const unavailableColorThemes = window.HS_UNAVAILABLE_COLOR_THEMES;
+      const pathname = window.location.pathname;
+      let reducedThemes = [];
+      let defaultTheme = "default";
+      let defaultBrand = "blue";
+      let defaultFont = "sans";
+
+      const themesDefaults = {
+        "default": "blue",
+        "harvest": "amber",
+        "retro": "fuchsia",
+        "ocean": "cyan",
+        "autumn": "yellow",
+        "moon": "gray",
+        "bubblegum": "pink",
+        "cashmere": "mauve",
+        "olive": "avocado",
+      };
+
+      for (const [key_i, value_i] of Object.entries(unavailableColorThemes)) {
+        const { theme, excludes } = value_i;
+
+        if (pathname.includes(key_i)) {
+          defaultTheme = theme;
+
+          if (Array.isArray(excludes)) {
+            reducedThemes = excludes;
+            break;
+          } else {
+            const result = [];
+
+            if (excludes['*']) result.push(...excludes['*']);
+
+            for (const [key_j, value_j] of Object.entries(excludes)) {
+              if (key_j !== '*' && pathname.includes(key_j)) result.push(...value_j);
+            }
+
+            reducedThemes = result;
+            break;
+          }
+        }
+      }
+
+      const colorTheme = localStorage.getItem('hs-clipboard-theme');
+      const font = localStorage.getItem('hs-clipboard-font');
+      const brand = localStorage.getItem('hs-clipboard-brand');
+      const html = document.querySelector('html');
+      const accessibleFilePathPatterns = [
+        "/templates/",
+        "/pro/agency/",
+        "/pro/ai-chat/",
+        "/pro/analytics/",
+        "/pro/calendars/",
+        "/pro/chat/",
+        "/pro/cms/",
+        "/pro/coffee-shop/",
+        "/pro/crm/",
+        "/pro/dashboard/",
+        "/pro/ecommerce/",
+        "/pro/files/",
+        "/pro/inbox/",
+        "/pro/payment/",
+        "/pro/personal/",
+        "/pro/project/",
+        "/pro/shop/",
+        "/pro/shop-marketplace/",
+        "/pro/smart-home/",
+        "/pro/startup/",
+        "/pro/video-call/",
+        "/pro/workspace/",
+      ];
+      const currentUrl = window.location.href;
+      const isIncludedUrl = accessibleFilePathPatterns.some((pattern) => currentUrl.includes(pattern));
+
+      if (isIncludedUrl) {
+        (function () {
+          const currentTheme = colorTheme && !reducedThemes.includes(colorTheme) ? colorTheme : defaultTheme;
+          const currentBrand = brand || themesDefaults[currentTheme];
+
+          console.log("Current Theme:", currentTheme);
+          console.log("Current Brand:", brand, themesDefaults[currentTheme]);
+
+          html.setAttribute('data-theme', `theme-${currentTheme}`);
+          html.setAttribute('data-brand', currentBrand);
+
+          generateVariables(currentTheme, currentBrand)
+        })();
+
+        (function () {
+          const currentFont = font ?? defaultFont;
+
+          html.setAttribute('data-font', currentFont);
+        })();
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      const html = document.querySelector('html');
+      const isLightOrAuto = localStorage.getItem('hs_theme') === 'light' || (localStorage.getItem('hs_theme') === 'auto' && !window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const isDarkOrAuto = localStorage.getItem('hs_theme') === 'dark' || (localStorage.getItem('hs_theme') === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+      if (isLightOrAuto && html.classList.contains('dark')) html.classList.remove('dark');
+      else if (isDarkOrAuto && html.classList.contains('light')) html.classList.remove('light');
+      else if (isDarkOrAuto && !html.classList.contains('dark')) html.classList.add('dark');
+      else if (isLightOrAuto && !html.classList.contains('light')) html.classList.add('light');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="public/vendor/apexcharts/dist/apexcharts.css">
+  <style type="text/css">
+    .apexcharts-tooltip.apexcharts-theme-light
+    {
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .apexcharts-xaxistooltip
+    {
+      background: var(--color-primary-600) !important;
+      border-color: var(--color-primary-600) !important;
+    }
+
+    .apexcharts-xaxistooltip:after,
+    .apexcharts-xaxistooltip:before
+    {
+      border-bottom-color: var(--color-primary-600) !important;
+    }
+  </style>
+</head>
+
+<body class="m9p3s">
+<!-- ========== FOOTER ========== -->
+  <footer class="qq77y j0w5b absolute o6jzh mhm76">
+    <div class="max-w-[85rem] en2kw q638q c4mnv mx-auto">
+      <div class="flex flex-wrap g86xu items-center osjzw">
+        <p class="m859b rbu8c f1ztf">
+          Â© 2026 Preline Labs.
+        </p>
+
+        <!-- List -->
+        <ul>
+          <li class="inline-block relative oefbg m859b rbu8c f1ztf wh1lz qt51h last-of-type:before:hidden before:absolute before:top-1/2 before:end-2 before:-translate-y-1/2 before:w-px before:h-3.5 before:rotate-[18deg] before:bg-surface-3">
+            <a class="bz0ic focus:outline-hidden jnkmc" href="#">
+              FAQ
+            </a>
+          </li>
+          <li class="inline-block relative oefbg m859b rbu8c f1ztf wh1lz qt51h last-of-type:before:hidden before:absolute before:top-1/2 before:end-2 before:-translate-y-1/2 before:w-px before:h-3.5 before:rotate-[18deg] before:bg-surface-3">
+            <a class="bz0ic focus:outline-hidden jnkmc" href="#">
+              License
+            </a>
+          </li>
+          <li class="inline-block relative oefbg m859b rbu8c f1ztf wh1lz mr6sf qt51h last-of-type:before:hidden before:absolute before:top-1/2 before:end-2 before:-translate-y-1/2 before:w-px before:h-3.5 before:rotate-[18deg] before:bg-surface-3">
+            <button type="button" class="bz0ic focus:outline-hidden jnkmc" data-hs-overlay="#hs-pro-dfkm">
+              <svg class="y6rh0 xqxx6 pqkno" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+              </svg>
+            </button>
+          </li>
+        </ul>
+        <!-- End List -->
+      </div>
+    </div>
+  </footer>
+  <!-- ========== END FOOTER ========== -->
+
+
+  <!-- ========== MAIN CONTENT ========== -->
+
+
+  <!-- JS PLUGINS -->
+  <!-- Required plugins -->
+  <script src="public/vendor/preline/dist/index--q94ba4b280b.js"></script>
+  <!-- Clipboard -->
+  <script src="public/vendor/clipboard/dist/clipboard.min.js"></script>
+  <script src="public/js/hs-copy-clipboard-helper.js"></script>
+
+  <script src="public/js/hs-unavailable-color-themes.js"></script>
+  <script>
+    (function () {
+      const unavailableColorThemes = window.HS_UNAVAILABLE_COLOR_THEMES;
+
+      const pathname = window.location.pathname;
+      let reducedThemes = [];
+      let defaultTheme = "default";
+      const themesDefaults = {
+        "default": "blue",
+        "harvest": "amber",
+        "retro": "fuchsia",
+        "ocean": "cyan",
+        "autumn": "yellow",
+        "moon": "gray",
+        "bubblegum": "pink",
+        "cashmere": "mauve",
+        "olive": "avocado",
+      };
+      let defaultBrand = "blue";
+      let defaultFont = "sans";
+
+      let currentTheme = defaultTheme;
+      let currentBrand = defaultBrand;
+      let currentFont = defaultFont;
+
+      for (const [key_i, value_i] of Object.entries(unavailableColorThemes)) {
+        const { theme, excludes } = value_i;
+
+        if (pathname.includes(key_i)) {
+          defaultTheme = theme;
+
+          if (Array.isArray(excludes)) {
+            reducedThemes = excludes;
+            break;
+          } else {
+            const result = [];
+
+            if (excludes['*']) result.push(...excludes['*']);
+
+            for (const [key_j, value_j] of Object.entries(excludes)) {
+              if (key_j !== '*' && pathname.includes(key_j)) result.push(...value_j);
+            }
+
+            reducedThemes = result;
+            break;
+          }
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        (function () {
+          const globalColorThemeSwitchers = document.querySelectorAll('[data-hs-global-color-theme] input[type="radio"]');
+
+          if (!globalColorThemeSwitchers.length) return;
+
+          const colorTheme = localStorage.getItem('hs-clipboard-theme');
+          if (!colorTheme) localStorage.setItem("hs-clipboard-theme", defaultTheme);
+          let predefinedColorTheme = null;
+
+          globalColorThemeSwitchers.forEach((el) => {
+            if (el.value === colorTheme && !reducedThemes.includes(el.value)) predefinedColorTheme = el;
+
+            if (reducedThemes.includes(el.value)) {
+              el.disabled = true;
+              el.closest('.group').classList.add('my57n', 'rlfos');
+            }
+
+            el.addEventListener('change', (evt) => {
+              const html = document.querySelector('html');
+              const value = evt.target.value;
+
+              localStorage.setItem('hs-clipboard-theme', value);
+              html.setAttribute('data-theme', `theme-${value}`);
+
+              window.dispatchEvent(new CustomEvent('on-hs-color-theme-change', {
+                detail: {
+                  target: html,
+                  value: value,
+                },
+              }));
+
+              currentTheme = value;
+              currentBrand = themesDefaults[currentTheme];
+
+              generateVariables(currentTheme, currentBrand);
+
+
+              const themes = Array.from(document.querySelectorAll(`[data-hs-global-color-theme] input[value="${currentTheme}"]`));
+              const brands = Array.from(document.querySelectorAll(`[data-hs-global-brand] input[value="${currentBrand}"]`));
+
+              themes.filter((theme) => theme !== el).forEach((theme) => {
+                theme.checked = true;
+              });
+
+              brands.forEach((brand) => {
+                brand.checked = true;
+              });
+
+              brands[0].dispatchEvent(new Event("change", { bubbles: true }));
+            });
+          });
+
+          if (!predefinedColorTheme) {
+            predefinedColorTheme = Array.from(globalColorThemeSwitchers).find((el) => el.value === defaultTheme);
+            predefinedColorTheme.checked = true;
+          } else {
+            predefinedColorTheme.checked = true;
+          }
+
+          currentTheme = predefinedColorTheme.value;
+        })();
+
+        (function () {
+          const globalBrandSwitchers = document.querySelectorAll('[data-hs-global-brand] input[type="radio"]');
+
+          if (!globalBrandSwitchers.length) return;
+
+          let globalBrand = localStorage.getItem("hs-clipboard-brand") ?? themesDefaults[currentTheme];
+          localStorage.setItem("hs-clipboard-brand", globalBrand);
+          let predefinedBrand = null;
+
+          globalBrandSwitchers.forEach((el) => {
+            if (el.value === globalBrand) predefinedBrand = el;
+
+            el.addEventListener('change', (evt) => {
+              const html = document.querySelector('html');
+              const value = evt.target.value;
+
+              localStorage.setItem('hs-clipboard-brand', value);
+              html.setAttribute('data-brand', value);
+
+              window.dispatchEvent(new CustomEvent('on-hs-brand-change', {
+                detail: {
+                  target: html,
+                  value: value,
+                },
+              }));
+
+              currentBrand = value;
+
+              generateVariables(currentTheme, currentBrand);
+            });
+          });
+
+          if (!predefinedBrand) {
+            predefinedBrand = Array.from(globalBrandSwitchers).find((el) => {
+              console.log(el.value, globalBrand);
+
+              return el.value === globalBrand;
+            });
+            predefinedBrand.checked = true;
+          } else {
+            predefinedBrand.checked = true;
+          }
+
+          currentBrand = predefinedBrand.value;
+
+          generateVariables(currentTheme, currentBrand);
+        })();
+
+        (function () {
+          const globalFontSwitchers = document.querySelectorAll('[data-hs-global-font] input[type="radio"]');
+
+          if (!globalFontSwitchers.length) return;
+
+          let globalFont = localStorage.getItem("hs-clipboard-font") ?? defaultFont;
+          localStorage.setItem("hs-clipboard-font", globalFont);
+          let predefinedFont = null;
+
+          globalFontSwitchers.forEach((el) => {
+            if (el.value === globalFont) predefinedFont = el;
+
+            el.addEventListener('change', (evt) => {
+              const html = document.querySelector('html');
+              const value = evt.target.value;
+
+              localStorage.setItem('hs-clipboard-font', value);
+              html.setAttribute('data-font', value);
+
+              window.dispatchEvent(new CustomEvent('on-hs-font-change', {
+                detail: {
+                  target: html,
+                  value: value,
+                },
+              }));
+
+              currentFont = value;
+            });
+          });
+
+          if (!predefinedFont) {
+            predefinedFont = Array.from(globalFontSwitchers).find((el) => {
+              console.log(el.value, globalFont);
+              return el.value === globalFont;
+            });
+            predefinedFont.checked = true;
+          } else {
+            predefinedFont.checked = true;
+          }
+
+          currentFont = predefinedFont.value;
+        })();
+      });
+    })();
+  </script>
+
+  <!-- Apexcharts -->
+  <script src="public/vendor/lodash/lodash.min.js"></script>
+  <script src="public/vendor/apexcharts/dist/apexcharts.min.js"></script>
+
+  <script src="public/js/culori.umd.min.js"></script>
+
+  <script>
+    const { parse, formatHex, clampChroma } = culori;
+  
+    function oklchStringToHex(oklchStr) {
+      const color = parse(oklchStr);
+      const safe = clampChroma(color, "oklch");
+  
+      return formatHex(safe);
+    }
+  
+    function varToColor(
+    	name,
+    	forceHex = false,
+    	scope = document.documentElement,
+    ) {
+    	if (name.startsWith('#') || name.startsWith('rgba')) return name;
+    
+    	const raw = getComputedStyle(scope).getPropertyValue(name).trim();
+    
+    	return oklchStringToHex(raw);
+    }
+  </script>
+
+  <!--<script>
+    function varToColor(
+      name,
+      forceHex = false,
+      scope = document.documentElement,
+    ) {
+      if (name.startsWith("#") || name.startsWith("rgba")) return name;
+
+      const raw = getComputedStyle(scope).getPropertyValue(name).trim();
+
+      if (!raw) return null;
+
+      if (raw.startsWith("oklch") || forceHex) return raw;
+
+      const probe = document.createElement("div");
+      probe.style.position = "fixed";
+      probe.style.left = "-9999px";
+      probe.style.backgroundColor = raw.replace(/\s*!important\s*$/i, "");
+
+      document.body.appendChild(probe);
+
+      const computed = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+
+      if (!computed) return null;
+      if (computed.startsWith("rgba(")) return computed;
+      if (computed.startsWith("rgb(")) return `rgba(${computed.slice(4, -1)}, 1)`;
+
+      window.addEventListener("on-hs-color-theme-change", () => {
+        return varToColor(name, forceHex, scope);
+      });
+
+      window.addEventListener("on-hs-brand-change", () => {
+        return varToColor(name, forceHex, scope);
+      });
+
+      return null;
+    }
+  </script>-->
+  <script>
+    function buildTooltip(props, options) {
+    	const {
+    		title,
+    		mode,
+    		valuePrefix = '$',
+    		isValueDivided = true,
+    		valuePostfix = '',
+    		hasTextLabel = false,
+    		invertGroup = false,
+    		labelDivider = '',
+    		wrapperClasses = 'qt5wp wgwtz horag mak94 iwwqw gc1dd edpyz bm0ff dark:bg-neutral-800 dark:border-neutral-700',
+    		wrapperExtClasses = '',
+    		seriesClasses = 'm859b',
+    		seriesExtClasses = '',
+    		titleClasses = 'ctc9x jo3dl lblhq tz68x gc1dd mpja4 dark:!bg-neutral-800 dark:!border-neutral-700 dark:text-neutral-200',
+    		titleExtClasses = '',
+    		markerClasses = 'cp663 fv910 dshzm',
+    		markerExtClasses = 'utu9z',
+    		valueClasses = 'e9lun u7odx !ms-auto dark:text-neutral-400',
+    		valueExtClasses = '',
+    		labelClasses = 'u7odx dark:text-neutral-400',
+    		labelExtClasses = '',
+    		thousandsShortName = 'k',
+    	} = options;
+    	const { dataPointIndex } = props;
+    	// const { colors } = props.ctx.opts;
+    	const { colors } = props.w.globals;
+    	const series = props.ctx.opts.series;
+    	let seriesGroups = '';
+  
+    	series.forEach((_, i) => {
+    		const val =
+    			props.series[i][dataPointIndex] ||
+    			(typeof series[i].data[dataPointIndex] !== 'object'
+    				? series[i].data[dataPointIndex]
+    				: props.series[i][dataPointIndex]);
+    		const label = series[i].name;
+    		const groupData = invertGroup
+    			? {
+    					left: `${hasTextLabel ? label : ''}${labelDivider}`,
+  
+    					right: `${valuePrefix}${
+    						val >= 1000 && isValueDivided
+    							? `${val / 1000}${thousandsShortName}`
+    							: val
+    					}${valuePostfix}`,
+    				}
+    			: {
+    					left: `${valuePrefix}${
+    						val >= 1000 && isValueDivided
+    							? `${val / 1000}${thousandsShortName}`
+    							: val
+    					}${valuePostfix}`,
+    					right: `${hasTextLabel ? label : ''}${labelDivider}`,
+    				};
+    		const labelMarkup = `<span class="apexcharts-tooltip-text-y-label ${labelClasses} ${labelExtClasses}">${groupData.left}</span>`;
+  
+    		seriesGroups += `<div class="apexcharts-tooltip-series-group !flex ${
+    			hasTextLabel ? 'i2c6n' : ''
+    		} order-${i + 1} ${seriesClasses} ${seriesExtClasses}">
+          <span class="flex items-center">
+            <span class="apexcharts-tooltip-marker ${markerClasses} ${markerExtClasses}" style="background: ${
+    					colors[i]
+    				}"></span>
+            <div class="apexcharts-tooltip-text">
+              <div class="apexcharts-tooltip-y-group fyhbd">
+                <span class="apexcharts-tooltip-text-y-value ${valueClasses} ${valueExtClasses}">${groupData.right}</span>
+              </div>
+            </div>
+          </span>
+          ${labelMarkup}
+        </div>`;
+    	});
+  
+    	return `<div class="${
+    		mode === 'dark' ? 'dark ' : ''
+    	}${wrapperClasses} ${wrapperExtClasses}">
+        <div class="apexcharts-tooltip-title ${titleClasses} ${titleExtClasses}">${title}</div>
+        ${seriesGroups}
+      </div>`;
+    }
+  
+    function buildHeatmapTooltip(
+    	props,
+    	options,
+    ) {
+    	const {
+    		mode,
+    		valuePrefix = '$',
+    		valuePostfix = '',
+    		divider = '',
+    		wrapperClasses = 'qt5wp wgwtz horag mak94 iwwqw gc1dd edpyz bm0ff dark:bg-neutral-800 dark:border-neutral-700',
+    		wrapperExtClasses = '',
+    		markerClasses = 'cp663 fv910 dshzm',
+    		markerStyles = '',
+    		markerExtClasses = 'utu9z',
+    		valueClasses = 'e9lun u7odx !ms-auto dark:text-neutral-400',
+    		valueExtClasses = '',
+    	} = options;
+    	const { dataPointIndex, seriesIndex, series } = props;
+    	const { name } = props.ctx.opts.series[seriesIndex];
+    	const val = `${valuePrefix}${
+    		series[seriesIndex][dataPointIndex]
+    	}${valuePostfix}`;
+  
+    	return `<div class="${
+    		mode === 'dark' ? 'dark ' : ''
+    	}${wrapperClasses} ${wrapperExtClasses}">
+        <div class="apexcharts-tooltip-series-group !flex">
+    			<span class="apexcharts-tooltip-marker ${markerClasses} ${markerExtClasses}" style="${markerStyles}"></span>
+          <span class="flex items-center">
+            <div class="apexcharts-tooltip-text">
+              <div class="apexcharts-tooltip-y-group fyhbd">
+                <span class="apexcharts-tooltip-text-y-value ${valueClasses} ${valueExtClasses}">${name}${divider}</span>
+              </div>
+            </div>
+          </span>
+    			<span class="apexcharts-tooltip-text-y-value ${valueClasses} ${valueExtClasses}">${val}</span>
+        </div>
+      </div>`;
+    }
+  
+    function buildTooltipCompareTwo(
+    	props,
+    	options,
+    ) {
+    	const {
+    		title,
+    		mode,
+    		valuePrefix = '$',
+    		isValueDivided = true,
+    		valuePostfix = '',
+    		hasCategory = true,
+    		hasTextLabel = false,
+    		labelDivider = '',
+    		wrapperClasses = 'qt5wp wgwtz horag mak94 iwwqw gc1dd edpyz bm0ff dark:bg-neutral-800 dark:border-neutral-700',
+    		wrapperExtClasses = '',
+    		seriesClasses = 'i2c6n w-full m859b',
+    		seriesExtClasses = '',
+    		titleClasses = 'flex g86xu ctc9x jo3dl lblhq tz68x gc1dd mpja4 dark:!bg-neutral-800 dark:!border-neutral-700 dark:text-neutral-200',
+    		titleExtClasses = '',
+    		markerClasses = 'cp663 fv910 dshzm',
+    		markerExtClasses = 'utu9z',
+    		valueClasses = 'e9lun u7odx !ms-auto dark:text-neutral-400',
+    		valueExtClasses = '',
+    		labelClasses = 'u7odx dark:text-neutral-400 s5kuw',
+    		labelExtClasses = '',
+    		thousandsShortName = 'k',
+    	} = options;
+    	const { dataPointIndex } = props;
+    	const { categories } = props.ctx.opts.xaxis;
+    	// const { colors } = props.ctx.opts;
+    	const { colors } = props.w.globals;
+    	const series = props.ctx.opts.series;
+  
+    	let seriesGroups = '';
+    	const s0 = series[0].data[dataPointIndex];
+    	const s1 = series[1].data[dataPointIndex];
+    	const category = categories[dataPointIndex].split(' ');
+    	const newCategory = hasCategory
+    		? `${category[0]}${category[1] ? ' ' : ''}${
+    				category[1] ? category[1].slice(0, 3) : ''
+    			}`
+    		: '';
+    	// const isGrowing = s0 > s1;
+    	// const isDifferenceIsNull = s0 / s1 === 1;
+    	// const difference = isDifferenceIsNull ? 0 : (s0 / s1) * 100;
+    	// TODO: test this before deleting the code above
+    	const isPrevZero = s1 === 0;
+    	const difference = isPrevZero ? 0 : ((s0 - s1) / Math.abs(s1)) * 100;
+    	const isDifferenceIsNull = difference === 0;
+    	const isGrowing = difference > 0;
+    	const icon = isGrowing
+    		? `<svg class="inline-block x215h use73" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`
+    		: `<svg class="inline-block x215h use73" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7" /><polyline points="16 17 22 17 22 11" /></svg>`;
+  
+    	series.forEach((_, i) => {
+    		const val =
+    			props.series[i][dataPointIndex] ||
+    			(typeof series[i].data[dataPointIndex] !== 'object'
+    				? series[i].data[dataPointIndex]
+    				: props.series[i][dataPointIndex]);
+    		const label = series[i].name;
+    		const altValue = series[i].altValue || null;
+    		const labelMarkup = `<span class="apexcharts-tooltip-text-y-label ${labelClasses} ${labelExtClasses}">${newCategory} ${
+    			label || ''
+    		}</span>`;
+    		const valueMarkup =
+    			altValue ||
+    			`<span class="apexcharts-tooltip-text-y-value ${valueClasses} ${valueExtClasses}">${valuePrefix}${
+    				val >= 1000 && isValueDivided
+    					? `${val / 1000}${thousandsShortName}`
+    					: val
+    			}${valuePostfix}${labelDivider}</span>`;
+  
+    		seriesGroups += `<div class="apexcharts-tooltip-series-group ${seriesClasses} !flex order-${
+    			i + 1
+    		} ${seriesExtClasses}">
+          <span class="flex items-center">
+            <span class="apexcharts-tooltip-marker ${markerClasses} ${markerExtClasses}" style="background: ${
+    					colors[i]
+    				}"></span>
+            <div class="apexcharts-tooltip-text">
+              <div class="apexcharts-tooltip-y-group fyhbd">
+                ${valueMarkup}
+              </div>
+            </div>
+          </span>
+          ${hasTextLabel ? labelMarkup : ''}
+        </div>`;
+    	});
+  
+    	return `<div class="${
+    		mode === 'dark' ? 'dark ' : ''
+    	}${wrapperClasses} ${wrapperExtClasses}">
+        <div class="apexcharts-tooltip-title ${titleClasses} ${titleExtClasses}">
+          <span>${title}</span>
+          <span class="flex items-center jdzig ${
+    				!isDifferenceIsNull
+    					? isGrowing
+    						? 'h67d2'
+    						: 'kyoku'
+    					: ''
+    			} s5kuw">
+            ${!isDifferenceIsNull ? icon : ''}
+            <span class="inline-block yymkp">
+              ${difference.toFixed(1)}%
+            </span>
+          </span>
+        </div>
+        ${seriesGroups}
+      </div>`;
+    }
+  
+    function buildTooltipCompareTwoAlt(
+    	props,
+    	options,
+    ) {
+    	const {
+    		title,
+    		mode,
+    		valuePrefix = '$',
+    		isValueDivided = true,
+    		valuePostfix = '',
+    		hasCategory = true,
+    		hasTextLabel = false,
+    		labelDivider = '',
+    		wrapperClasses = 'qt5wp wgwtz horag mak94 iwwqw gc1dd edpyz bm0ff dark:bg-neutral-800 dark:border-neutral-700',
+    		wrapperExtClasses = '',
+    		seriesClasses = 'i2c6n w-full m859b',
+    		seriesExtClasses = '',
+    		titleClasses = 'flex g86xu ctc9x jo3dl lblhq tz68x gc1dd mpja4 dark:!bg-neutral-800 dark:!border-neutral-700 dark:text-neutral-200',
+    		titleExtClasses = '',
+    		markerClasses = 'cp663 fv910 dshzm',
+    		markerExtClasses = 'utu9z',
+    		valueClasses = 'e9lun u7odx !ms-auto dark:text-neutral-400',
+    		valueExtClasses = '',
+    		labelClasses = 'u7odx dark:text-neutral-400 s5kuw',
+    		labelExtClasses = '',
+    		thousandsShortName = 'k',
+    	} = options;
+    	const { dataPointIndex } = props;
+    	const { categories } = props.ctx.opts.xaxis;
+    	// const { colors } = props.ctx.opts;
+    	const { colors } = props.w.globals;
+    	const series = props.ctx.opts.series;
+  
+    	let seriesGroups = '';
+    	const s0 = series[0].data[dataPointIndex];
+    	const s1 = series[1].data[dataPointIndex];
+    	const category = categories[dataPointIndex].split(' ');
+    	const newCategory = hasCategory
+    		? `${category[0]}${category[1] ? ' ' : ''}${
+    				category[1] ? category[1].slice(0, 3) : ''
+    			}`
+    		: '';
+    	// const isGrowing = s0 > s1;
+    	// const isDifferenceIsNull = s0 / s1 === 1;
+    	// const difference = isDifferenceIsNull ? 0 : (s0 / s1) * 100;
+    	// TODO: test this before deleting the code above
+    	const isPrevZero = s1 === 0;
+    	const difference = isPrevZero ? 0 : ((s0 - s1) / Math.abs(s1)) * 100;
+    	const isDifferenceIsNull = difference === 0;
+    	const isGrowing = difference > 0;
+    	const icon = isGrowing
+    		? `<svg class="inline-block x215h use73" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`
+    		: `<svg class="inline-block x215h use73" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7" /><polyline points="16 17 22 17 22 11" /></svg>`;
+  
+    	series.forEach((_, i) => {
+    		const val =
+    			props.series[i][dataPointIndex] ||
+    			(typeof series[i].data[dataPointIndex] !== 'object'
+    				? series[i].data[dataPointIndex]
+    				: props.series[i][dataPointIndex]);
+    		const label = series[i].name;
+    		const labelMarkup = `<span class="apexcharts-tooltip-text-y-label ${labelClasses} ${labelExtClasses}">${valuePrefix}${
+    			val >= 1000 && isValueDivided ? `${val / 1000}${thousandsShortName}` : val
+    		}${valuePostfix}</span>`;
+  
+    		seriesGroups += `<div class="apexcharts-tooltip-series-group !flex ${seriesClasses} order-${
+    			i + 1
+    		} ${seriesExtClasses}">
+          <span class="flex items-center">
+            <span class="apexcharts-tooltip-marker ${markerClasses} ${markerExtClasses}" style="background: ${
+    					colors[i]
+    				}"></span>
+            <div class="apexcharts-tooltip-text m859b">
+              <div class="apexcharts-tooltip-y-group fyhbd">
+                <span class="apexcharts-tooltip-text-y-value ${valueClasses} ${valueExtClasses}">${newCategory} ${
+    							label || ''
+    						}${labelDivider}</span>
+              </div>
+            </div>
+          </span>
+          ${hasTextLabel ? labelMarkup : ''}
+        </div>`;
+    	});
+  
+    	return `<div class="${
+    		mode === 'dark' ? 'dark ' : ''
+    	}${wrapperClasses} ${wrapperExtClasses}">
+        <div class="apexcharts-tooltip-title ${titleClasses} ${titleExtClasses}">
+          <span>${title}</span>
+          <span class="flex items-center jdzig ${
+    				!isDifferenceIsNull
+    					? isGrowing
+    						? 'h67d2'
+    						: 'kyoku'
+    					: ''
+    			} s5kuw">
+            ${!isDifferenceIsNull ? icon : ''}
+            <span class="inline-block yymkp">
+              ${difference.toFixed(1)}%
+            </span>
+          </span>
+        </div>
+        ${seriesGroups}
+      </div>`;
+    }
+  
+    function buildTooltipForDonut(
+    	{ series, seriesIndex, w },
+    	textColor,
+    ) {
+    	const { globals } = w;
+    	const { colors } = globals;
+  
+    	return `<div class="apexcharts-tooltip-series-group" style="background-color: ${
+    		colors[seriesIndex]
+    	}; display: block;">
+        <div class="apexcharts-tooltip-text" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;">
+          <div class="apexcharts-tooltip-y-group" style="color: ${
+    				textColor[seriesIndex]
+    			}">
+            <span class="apexcharts-tooltip-text-y-label">${
+    					globals.labels[seriesIndex]
+    				}: </span>
+            <span class="apexcharts-tooltip-text-y-value">${
+    					series[seriesIndex]
+    				}</span>
+          <div class="apexcharts-tooltip-y-group" style="color: ${
+    				textColor[seriesIndex]
+    			}">
+            <span class="apexcharts-tooltip-text-y-label">${
+    					globals.labels[seriesIndex]
+    				}: </span>
+            <span class="apexcharts-tooltip-text-y-value">${
+    					series[seriesIndex]
+    				}</span>
+          </div>
+        </div>
+      </div>`;
+    }
+  
+    function buildChart(
+    	id,
+    	shared,
+    	light,
+    	dark,
+    ) {
+    	const $chart = document.querySelector(id);
+    	let chart = null;
+  
+    	if (!$chart) return false;
+  
+    	const tabpanel = $chart.closest('[role="tabpanel"]');
+    	let modeFromBodyClass = null;
+  
+    	Array.from(document.querySelector('html').classList).forEach((cl) => {
+    		if (['dark', 'light', 'default'].includes(cl)) modeFromBodyClass = cl;
+    	});
+  
+    	const optionsFn = (
+    		mode = modeFromBodyClass || localStorage.getItem('hs_theme'),
+    	) => {
+    		if (
+    			mode === 'dark' ||
+    			(mode === 'auto' &&
+    				window.matchMedia('(prefers-color-scheme: dark)').matches)
+    		) {
+    			return window._.merge(
+    				shared('dark'),
+    				typeof dark === 'function' ? dark() : dark,
+    			);
+    		} else {
+    			return window._.merge(
+    				shared('light'),
+    				typeof light === 'function' ? light() : light,
+    			);
+    		}
+    	};
+  
+    	if ($chart) {
+    		let isInitialLoad = true;
+    		chart = new ApexCharts($chart, optionsFn());
+    		chart.render();
+  
+    		setTimeout(() => {
+    			isInitialLoad = false;
+    		}, 100);
+  
+    		let hasInitProgressApplied = false;
+  
+    		const handleThemeChange = (evt) => {
+    			if (isInitialLoad) return;
+  
+    			chart.updateOptions(optionsFn(evt.detail));
+    		};
+    		const applyOptionsChange = (detail) => {
+    			let modeFromBodyClass;
+    			const target = detail?.target ?? document.querySelector('html');
+  
+    			Array.from(target.classList).forEach((cl) => {
+    				if (['dark', 'light', 'default'].includes(cl)) modeFromBodyClass = cl;
+    			});
+  
+    			handleThemeChange({
+    				detail: modeFromBodyClass || localStorage.getItem('hs_theme'),
+    			});
+    		};
+    		const handleOptionsChange = (evt) => {
+    			const detail = evt.detail;
+    			if (detail && detail.isClipboardInit) return;
+    			applyOptionsChange(detail);
+    		};
+    		const handleClipboardInitProgress = (evt) => {
+    			if (hasInitProgressApplied) return;
+  
+    			const detail = evt.detail;
+    			const target = detail?.target;
+  
+    			if (!target || !$chart || !target.contains($chart)) return;
+  
+    			hasInitProgressApplied = true;
+  
+    			if (isInitialLoad) {
+    				setTimeout(() => applyOptionsChange(detail), 120);
+    			} else {
+    				applyOptionsChange(detail);
+    			}
+    		};
+  
+    		window.addEventListener('on-hs-appearance-change', handleThemeChange);
+    		window.addEventListener(
+    			'on-hs-color-theme-change',
+    			(evt) => {
+    				setTimeout(() => handleOptionsChange(evt), 50);
+    			},
+    		);
+    		window.addEventListener('on-hs-font-change', (evt) => {
+    			setTimeout(() => handleOptionsChange(evt), 50);
+    		});
+    		window.addEventListener('on-hs-brand-change', (evt) => {
+    			setTimeout(() => handleOptionsChange(evt), 50);
+    		});
+    		window.addEventListener(
+    			'on-hs-clipboard-init-progress',
+    			handleClipboardInitProgress,
+    		);
+  
+    		if (tabpanel) {
+    			tabpanel.addEventListener('on-hs-appearance-change', handleThemeChange);
+    		}
+    	}
+  
+    	return chart;
+    }
+  
+    function fullBarHoverEffect(
+    	chartCtx,
+    	{ shadowClasses = 'bbqgk' } = {},
+    ) {
+    	const tex4h = chartCtx.el.querySelector<HTMLElement>('.apexcharts-grid');
+    	const svg = chartCtx.el.querySelector('svg');
+    	if (!grid || !svg) return;
+  
+    	const categories = chartCtx.w.config.xaxis?.categories || [];
+    	if (categories.length === 0) return;
+  
+    	let shadowRect = null;
+    	let isVisible = false;
+    	let isRemoving = false;
+  
+    	function cleanup() {
+    		shadowRect?.remove();
+    		shadowRect = null;
+    		isVisible = false;
+    		isRemoving = false;
+    	}
+  
+    	function showForIndex(index) {
+    		const seriesGroup = chartCtx.el.querySelector('.apexcharts-bar-series');
+    		if (!seriesGroup) return;
+  
+    		const bars = seriesGroup.querySelectorAll<SVGPathElement>('path');
+    		const bar = bars[index];
+    		if (!bar) return;
+  
+    		const bbox = bar.getBBox();
+    		const x = bbox.x;
+    		const y = bbox.y;
+    		const width = bbox.width;
+    		if (y <= 0) return;
+  
+    		if (!shadowRect) {
+    			shadowRect = document.createElementNS(
+    				'http://www.w3.org/2000/svg',
+    				'rect',
+    			);
+    			shadowRect.setAttribute('y', '0');
+    			shadowRect.setAttribute('class', shadowClasses);
+    			bar.parentNode?.insertBefore(shadowRect, bar);
+    		}
+  
+    		shadowRect.setAttribute('x', x.toString());
+    		shadowRect.setAttribute('width', width.toString());
+    		shadowRect.setAttribute('height', y.toString());
+  
+    		requestAnimationFrame(() => {
+    			shadowRect?.classList.add('tmbf2');
+    		});
+  
+    		isVisible = true;
+    		isRemoving = false;
+    	}
+  
+    	function hide() {
+    		if (!shadowRect || !isVisible || isRemoving) return;
+    		isRemoving = true;
+    		shadowRect.classList.remove('tmbf2');
+    		cleanup();
+    	}
+  
+    	svg.addEventListener('mousemove', (e) => {
+    		const gridRect = grid.getBoundingClientRect();
+    		if (
+    			e.clientX < gridRect.left ||
+    			e.clientX > gridRect.right ||
+    			e.clientY < gridRect.top ||
+    			e.clientY > gridRect.bottom
+    		) {
+    			hide();
+    			return;
+    		}
+  
+    		const relativeX = e.clientX - gridRect.left;
+    		const ratio = relativeX / gridRect.width;
+    		const index = Math.floor(ratio * categories.length);
+  
+    		if (index < 0 || index >= categories.length) {
+    			hide();
+    			return;
+    		}
+  
+    		showForIndex(index);
+    	});
+  
+    	svg.addEventListener('mouseleave', hide);
+    }
+  
+    function cssVarToValue(name, context = document.documentElement) {
+      const value = getComputedStyle(context).getPropertyValue(name);
+  	
+      if (!value) return null;
+  	
+    	return value.trim();
+    }
+  </script>
+
+  <script>
+    window.addEventListener("message", (event) => {
+    const data = event.data || {};
+
+    if (!data.type) return false;
+    if (data.type === "hs:color-theme-change") {
+      window.dispatchEvent(new CustomEvent("on-hs-color-theme-change", {
+        detail: {
+          target: document.documentElement,
+          value: data.value
+        }
+      }));
+    }
+  });
+  </script>
+
+  <!-- JS INITIALIZATIONS -->
+  <script>
+    window.addEventListener('load', () => {
+      // Apex Orders Bar Chart
+      (function () {
+        buildChart('#hs-orders-bar-chart', (mode) => ({
+          chart: {
+            type: 'bar',
+            height: 250,
+            toolbar: {
+              show: false
+            },
+            zoom: {
+              enabled: false
+            }
+          },
+          series: [
+            {
+              name: 'In-store',
+              data: [200, 300, 290, 350, 150, 350, 300, 100, 125, 220, 200, 300]
+            }, {
+              name: 'Online',
+              data: [150, 230, 382, 204, 169, 290, 300, 100, 300, 225, 120, 150]
+            }
+          ],
+          plotOptions: {
+            bar: {
+              horizontal: false,
+              columnWidth: '14px',
+              borderRadius: 0,
+            }
+          },
+          legend: {
+            show: false
+          },
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            show: true,
+            width: 2,
+            colors: ['transparent']
+          },
+          xaxis: {
+            categories: [
+              'January',
+              'February',
+              'March',
+              'April',
+              'May',
+              'June',
+              'July',
+              'August',
+              'September',
+              'October',
+              'November',
+              'December'
+            ],
+            axisBorder: {
+              show: false
+            },
+            axisTicks: {
+              show: false
+            },
+            crosshairs: {
+              show: false
+            },
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+                fontSize: '13px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              offsetX: -2,
+              formatter: (title) => title.slice(0, 3)
+            }
+          },
+          yaxis: {
+            labels: {
+              align: 'left',
+              minWidth: 0,
+              maxWidth: 140,
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+                fontSize: '13px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+            }
+          },
+          tooltip: {
+            custom: function (props) {
+              const { categories } = props.ctx.opts.xaxis;
+              const { dataPointIndex } = props;
+
+              return buildTooltip(props, {
+                title: categories[dataPointIndex],
+                mode,
+                hasCategory: false,
+                hasTextLabel: true,
+                wrapperExtClasses: 'w72hl',
+                isValueDivided: false,
+                valuePrefix: '',
+                labelDivider: ':',
+                labelExtClasses: 's5kuw'
+              });
+            }
+          },
+          states: {
+            hover: {
+              filter: {
+                type: 'darken',
+                value: 0.9
+              }
+            }
+          },
+          responsive: [{
+            breakpoint: 568,
+            options: {
+              chart: {
+                height: 300
+              },
+              plotOptions: {
+                bar: {
+                  columnWidth: '14px'
+                }
+              },
+              stroke: {
+                width: 10
+              },
+              responsive: [{
+                breakpoint: 568,
+                options: {
+                  chart: {
+                    height: 300
+                  },
+                  plotOptions: {
+                    bar: {
+                      columnWidth: '14px'
+                    }
+                  },
+                  stroke: {
+                    width: 10
+                  },
+                  labels: {
+                    style: {
+                      colors: varToColor('--chart-colors-labels'),
+                      fontSize: '11px',
+                      fontFamily: cssVarToValue('--font-sans'),
+                      fontWeight: 400
+                    },
+                    offsetX: -2,
+                    formatter: (title) => title.slice(0, 3)
+                  },
+                  yaxis: {
+                    labels: {
+                      align: 'left',
+                      minWidth: 0,
+                      maxWidth: 140,
+                      style: {
+                        colors: varToColor('--chart-colors-yaxis-labels'),
+                        fontSize: '11px',
+                        fontFamily: cssVarToValue('--font-sans'),
+                        fontWeight: 400
+                      },
+                      formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+                    }
+                  },
+                },
+              }]
+            },
+          }]
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary'), varToColor('--chart-colors-chart-10')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+              }
+            }
+          }
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary-inverse'), varToColor('--chart-colors-chart-10-inverse')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border-inverse')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels-inverse'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels-inverse'),
+              }
+            }
+          }
+        }));
+      })();
+    });
+  </script>
+
+  <script>
+    window.addEventListener('load', () => {
+      // Apex Total Sales Chart
+      (function () {
+        buildChart('#hs-total-sales-line-chart', (mode) => ({
+          chart: {
+            height: 250,
+            type: 'line',
+            toolbar: {
+              show: false
+            },
+            zoom: {
+              enabled: false
+            }
+          },
+          series: [
+            {
+              name: 'This month',
+              data: [200, 200, 240, 350, 200, 350, 200, 250, 285, 220]
+            },
+            {
+              name: 'Last month',
+              data: [150, 230, 382, 204, 269, 290, 200, 250, 200, 225]
+            }
+          ],
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            curve: 'smooth',
+            width: [3, 3,],
+            dashArray: [0, 0]
+          },
+          grid: {
+            strokeDashArray: 0,
+            padding: {
+              top: 0,
+              right: 0
+            }
+          },
+          title: {
+            show: false
+          },
+          legend: {
+            show: false
+          },
+          xaxis: {
+            type: 'category',
+            categories: [
+              '1st',
+              '3rd',
+              '6th',
+              '9th',
+              '12th',
+              '15th',
+              '18th',
+              '21st',
+              '24th',
+              '27th'
+            ],
+            axisBorder: {
+              show: false
+            },
+            axisTicks: {
+              show: false,
+              height: 0
+            },
+            labels: {
+              show: false,
+              maxHeight: 0
+            },
+            tooltip: {
+              enabled: false
+            }
+          },
+          yaxis: {
+            min: 0,
+            max: 500,
+            tickAmount: 4,
+            labels: {
+              align: 'left',
+              minWidth: 0,
+              maxWidth: 140,
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+                fontSize: '12px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+            }
+          },
+          tooltip: {
+            custom: function (props) {
+              return buildTooltipCompareTwoAlt(props, {
+                title: 'Accretion',
+                mode,
+                hasTextLabel: true,
+                wrapperExtClasses: 'm2m93',
+                valuePrefix: '',
+                labelDivider: ':',
+                labelExtClasses: 's5kuw'
+              });
+            }
+          },
+          responsive: [{
+            breakpoint: 568,
+            options: {
+              chart: {
+                height: 150
+              },
+              labels: {
+                style: {
+                  colors: varToColor('--chart-colors-labels'),
+                  fontSize: '11px',
+                  fontFamily: cssVarToValue('--font-sans'),
+                  fontWeight: 400
+                },
+                offsetX: -2,
+                formatter: (title) => title.slice(0, 3)
+              },
+              yaxis: {
+                labels: {
+                  align: 'left',
+                  minWidth: 0,
+                  maxWidth: 140,
+                  style: {
+                    colors: varToColor('--chart-colors-yaxis-labels'),
+                    fontSize: '11px',
+                    fontFamily: cssVarToValue('--font-sans'),
+                    fontWeight: 400
+                  },
+                  formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+                }
+              },
+            },
+          }]
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary'), varToColor('--chart-colors-chart-9')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+              }
+            }
+          }
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary-inverse'), varToColor('--chart-colors-chart-9-inverse')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border-inverse')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels-inverse'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels-inverse'),
+              }
+            }
+          }
+        }));
+      })();
+    });
+  </script>
+
+  <script>
+    window.addEventListener('load', () => {
+      // Apex Total Visitors Chart
+      (function () {
+        buildChart('#hs-total-visitors-line-chart', (mode) => ({
+          chart: {
+            height: 250,
+            type: 'line',
+            toolbar: {
+              show: false
+            },
+            zoom: {
+              enabled: false
+            }
+          },
+          series: [
+            {
+              name: 'This month',
+              data: [20, 20, 24, 15, 30, 35, 20, 28, 18, 16]
+            },
+            {
+              name: 'Last month',
+              data: [15, 23, 18, 20, 36, 29, 20, 22, 20, 22]
+            }
+          ],
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            curve: 'smooth',
+            width: [3, 3,],
+            dashArray: [0, 0]
+          },
+          grid: {
+            strokeDashArray: 0,
+            padding: {
+              top: 0,
+              right: 0
+            }
+          },
+          title: {
+            show: false
+          },
+          legend: {
+            show: false
+          },
+          xaxis: {
+            type: 'category',
+            categories: [
+              '1st',
+              '3rd',
+              '6th',
+              '9th',
+              '12th',
+              '15th',
+              '18th',
+              '21st',
+              '24th',
+              '27th'
+            ],
+            axisBorder: {
+              show: false
+            },
+            axisTicks: {
+              show: false,
+              height: 0
+            },
+            labels: {
+              show: false,
+              maxHeight: 0
+            },
+            tooltip: {
+              enabled: false
+            }
+          },
+          yaxis: {
+            min: 0,
+            max: 50,
+            tickAmount: 4,
+            labels: {
+              align: 'left',
+              minWidth: 0,
+              maxWidth: 140,
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+                fontSize: '12px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+            }
+          },
+          tooltip: {
+            custom: function (props) {
+              return buildTooltipCompareTwoAlt(props, {
+                title: 'Accretion',
+                mode,
+                hasTextLabel: true,
+                wrapperExtClasses: 'm2m93',
+                valuePrefix: '',
+                labelDivider: ':',
+                labelExtClasses: 's5kuw'
+              });
+            }
+          },
+          responsive: [{
+            breakpoint: 568,
+            options: {
+              chart: {
+                height: 150
+              },
+              labels: {
+                style: {
+                  colors: varToColor('--chart-colors-labels'),
+                  fontSize: '11px',
+                  fontFamily: cssVarToValue('--font-sans'),
+                  fontWeight: 400
+                },
+                offsetX: -2,
+                formatter: (title) => title.slice(0, 3)
+              },
+              yaxis: {
+                labels: {
+                  align: 'left',
+                  minWidth: 0,
+                  maxWidth: 140,
+                  style: {
+                    colors: varToColor('--chart-colors-yaxis-labels'),
+                    fontSize: '11px',
+                    fontFamily: cssVarToValue('--font-sans'),
+                    fontWeight: 400
+                  },
+                  formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+                }
+              },
+            },
+          }]
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary'), varToColor('--chart-colors-chart-9')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+              }
+            }
+          }
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary-inverse'), varToColor('--chart-colors-chart-9-inverse')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border-inverse')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels-inverse'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels-inverse'),
+              }
+            }
+          }
+        }));
+      })();
+    });
+  </script>
+
+  <script>
+    window.addEventListener('load', () => {
+      // Apex Total Orders Chart
+      (function () {
+        buildChart('#hs-total-orders-line-chart', (mode) => ({
+          chart: {
+            height: 250,
+            type: 'line',
+            toolbar: {
+              show: false
+            },
+            zoom: {
+              enabled: false
+            }
+          },
+          series: [
+            {
+              name: 'This month',
+              data: [15, 26, 29, 20, 23, 38, 20, 30, 20, 22]
+            },
+            {
+              name: 'Last month',
+              data: [20, 20, 15, 18, 20, 24, 35, 20, 35, 22]
+            }
+          ],
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            curve: 'smooth',
+            width: [3, 3,],
+            dashArray: [0, 0]
+          },
+          grid: {
+            strokeDashArray: 0,
+            padding: {
+              top: 0,
+              right: 0
+            }
+          },
+          title: {
+            show: false
+          },
+          legend: {
+            show: false
+          },
+          xaxis: {
+            type: 'category',
+            categories: [
+              '1st',
+              '3rd',
+              '6th',
+              '9th',
+              '12th',
+              '15th',
+              '18th',
+              '21st',
+              '24th',
+              '27th'
+            ],
+            axisBorder: {
+              show: false
+            },
+            axisTicks: {
+              show: false,
+              height: 0
+            },
+            labels: {
+              show: false,
+              maxHeight: 0
+            },
+            tooltip: {
+              enabled: false
+            }
+          },
+          yaxis: {
+            min: 0,
+            max: 50,
+            tickAmount: 4,
+            labels: {
+              align: 'left',
+              minWidth: 0,
+              maxWidth: 140,
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+                fontSize: '12px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+            }
+          },
+          tooltip: {
+            custom: function (props) {
+              return buildTooltipCompareTwoAlt(props, {
+                title: 'Accretion',
+                mode,
+                hasTextLabel: true,
+                wrapperExtClasses: 'm2m93',
+                valuePrefix: '',
+                labelDivider: ':',
+                labelExtClasses: 's5kuw'
+              });
+            }
+          },
+          responsive: [{
+            breakpoint: 568,
+            options: {
+              chart: {
+                height: 150
+              },
+              labels: {
+                style: {
+                  colors: varToColor('--chart-colors-labels'),
+                  fontSize: '11px',
+                  fontFamily: cssVarToValue('--font-sans'),
+                  fontWeight: 400
+                },
+                offsetX: -2,
+                formatter: (title) => title.slice(0, 3)
+              },
+              yaxis: {
+                labels: {
+                  align: 'left',
+                  minWidth: 0,
+                  maxWidth: 140,
+                  style: {
+                    colors: varToColor('--chart-colors-yaxis-labels'),
+                    fontSize: '11px',
+                    fontFamily: cssVarToValue('--font-sans'),
+                    fontWeight: 400
+                  },
+                  formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+                }
+              },
+            },
+          }]
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary'), varToColor('--chart-colors-chart-9')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+              }
+            }
+          }
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary-inverse'), varToColor('--chart-colors-chart-9-inverse')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border-inverse')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels-inverse'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels-inverse'),
+              }
+            }
+          }
+        }));
+      })();
+    });
+  </script>
+
+  <script>
+    window.addEventListener('load', () => {
+      // Apex Total Refunded Chart
+      (function () {
+        buildChart('#hs-total-refunded-line-chart', (mode) => ({
+          chart: {
+            height: 250,
+            type: 'line',
+            toolbar: {
+              show: false
+            },
+            zoom: {
+              enabled: false
+            }
+          },
+          series: [
+            {
+              name: 'This month',
+              data: [0, 20, 22, 15, 20, 15, 20, 19, 14, 15]
+            },
+            {
+              name: 'Last month',
+              data: [15, 13, 18, 10, 16, 19, 15, 14, 10, 26]
+            }
+          ],
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            curve: 'smooth',
+            width: [3, 3,],
+            dashArray: [0, 0]
+          },
+          grid: {
+            strokeDashArray: 0,
+            padding: {
+              top: 0,
+              right: 0
+            }
+          },
+          title: {
+            show: false
+          },
+          legend: {
+            show: false
+          },
+          xaxis: {
+            type: 'category',
+            categories: [
+              '1st',
+              '3rd',
+              '6th',
+              '9th',
+              '12th',
+              '15th',
+              '18th',
+              '21st',
+              '24th',
+              '27th'
+            ],
+            axisBorder: {
+              show: false
+            },
+            axisTicks: {
+              show: false,
+              height: 0
+            },
+            labels: {
+              show: false,
+              maxHeight: 0
+            },
+            tooltip: {
+              enabled: false
+            }
+          },
+          yaxis: {
+            min: 0,
+            max: 50,
+            tickAmount: 4,
+            labels: {
+              align: 'left',
+              minWidth: 0,
+              maxWidth: 140,
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+                fontSize: '12px',
+                fontFamily: cssVarToValue('--font-sans'),
+                fontWeight: 400
+              },
+              formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+            }
+          },
+          tooltip: {
+            custom: function (props) {
+              return buildTooltipCompareTwoAlt(props, {
+                title: 'Accretion',
+                mode,
+                hasTextLabel: true,
+                wrapperExtClasses: 'm2m93',
+                valuePrefix: '',
+                labelDivider: ':',
+                labelExtClasses: 's5kuw'
+              });
+            }
+          },
+          responsive: [{
+            breakpoint: 568,
+            options: {
+              chart: {
+                height: 150
+              },
+              labels: {
+                style: {
+                  colors: varToColor('--chart-colors-labels'),
+                  fontSize: '11px',
+                  fontFamily: cssVarToValue('--font-sans'),
+                  fontWeight: 400
+                },
+                offsetX: -2,
+                formatter: (title) => title.slice(0, 3)
+              },
+              yaxis: {
+                labels: {
+                  align: 'left',
+                  minWidth: 0,
+                  maxWidth: 140,
+                  style: {
+                    colors: varToColor('--chart-colors-yaxis-labels'),
+                    fontSize: '11px',
+                    fontFamily: cssVarToValue('--font-sans'),
+                    fontWeight: 400
+                  },
+                  formatter: (value) => value >= 1000 ? `${value / 1000}k` : value
+                }
+              },
+            },
+          }]
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary'), varToColor('--chart-colors-chart-9')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border')
+          },
+          xaxis: {
+            labels: { 
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels'),
+              }
+            }
+          }
+        }), () => ({
+          colors: [varToColor('--chart-colors-primary-inverse'), varToColor('--chart-colors-chart-9-inverse')],
+          grid: {
+            borderColor: varToColor('--chart-colors-grid-border-inverse')
+          },
+          xaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-xaxis-labels-inverse'),
+              }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: varToColor('--chart-colors-yaxis-labels-inverse'),
+              }
+            }
+          }
+        }));
+      })();
+    });
+  </script>
+
+  <!-- JS THIRD PARTY PLUGINS -->
+  <!-- Google Analytics. Global site b9v48 (gtag.js) -->
+  <script async src="public/js/js--q351c1aed83.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+  
+    gtag('js', new Date());
+    gtag('config', 'G-B73TDMXKF5');
+  </script>
+
+                <script>
+                    window.defaultVariables = {"baseUrl":"https:\/\/preline.co\/pro"};
+                </script> <script src="public/js/app.js"></script></body>
+</html>
+
+
+
+
+
